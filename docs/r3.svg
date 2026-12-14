@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 58" fill="none" role="img" aria-labelledby="name">
+  <title id="name">R³ · RSI Freedom</title>
+  <defs>
+    <path id="s" d="M1 14 19 3Q23 .6 28 2L51 9Q55 10 53 12L36 22Q32 24 27 22L4 15Z"/>
+    <path id="t" d="M1 14Q14 16 24 10L33 5Q36 4 40 5.8L51 9Q55 10 53 12L36 22Q32 24 27 22Z"/>
+  </defs>
+  <g transform="translate(0 32)"><use href="#s" fill="#45c9b7"/><use href="#t" fill="#008e87"/></g>
+  <g transform="translate(0 16)"><use href="#s" fill="#739eff"/><use href="#t" fill="#295bda"/></g>
+  <use href="#s" fill="#a39af9"/><use href="#t" fill="#553ed0"/>
+</svg>

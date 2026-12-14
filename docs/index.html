@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafbfe">
+<title>R³ — RSI Freedom | One Model, Three Roles</title>
+<meta name="description" content="A model edits its own weights to get better at editing other models. Explore the R³ framework and its experiments on control, math, and code.">
+<meta property="og:title" content="R³ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver">
+<meta property="og:description" content="Can repairing a pendulum controller help a language model become a better editor? A study of recursive self-improvement through weight editing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zhecanjameswang.github.io/RSI-Freedom/social.png">
+<link rel="icon" href="r3.svg" type="image/svg+xml">
+<link rel="stylesheet" href="r3.css">
+<script src="r3.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5h13.5v13.5"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.4 12h19.2"/></symbol>
+  <symbol id="gh" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .65a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56l-.02-2.17c-3.26.72-3.96-1.39-3.96-1.39-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.8 1.2 1.8 1.2 1.04 1.8 2.74 1.28 3.42.98.1-.78.4-1.28.74-1.58-2.6-.29-5.33-1.3-5.33-5.78 0-1.28.45-2.32 1.2-3.14-.12-.3-.52-1.48.12-3.1 0 0 .99-.31 3.22 1.2a11.3 11.3 0 0 1 5.86 0c2.23-1.51 3.21-1.2 3.21-1.2.65 1.62.25 2.8.13 3.1.75.82 1.2 1.86 1.2 3.14 0 4.5-2.74 5.48-5.35 5.77.42.36.79 1.08.79 2.18v3.21c0 .32.21.67.8.56A11.7 11.7 0 0 0 12 .65Z"/></symbol>
+</svg>
+<a class="skip" href="#motivation" data-zh="跳到研究内容">Skip to research</a>
+<header>
+<div class="wrap bar">
+<a href="#top" class="brand" aria-label="R³ RSI Freedom"><img width="38" height="40" src="r3.svg" alt=""><b>R³</b><span>RSI Freedom</span></a>
+<nav id="nav" aria-label="Sections">
+ <a href="#motivation" data-zh="研究动机">Motivation</a>
+ <a href="#method" data-zh="方法">Method</a>
+ <a href="#results" data-zh="实验结果">Results</a>
+ <a href="#implications" data-zh="研究意义">Implications</a>
+ <a href="#paper-info" data-zh="论文">Paper</a>
+</nav>
+<div class="controls">
+ <button id="language" aria-label="Switch to Chinese"><svg class="ico"><use href="#globe"/></svg><span>中文</span></button>
+ <a class="github" href="https://github.com/ZhecanJamesWang/RSI-Freedom" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#gh"/></svg><span>GitHub</span><svg class="ico ext"><use href="#out"/></svg></a>
+ <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+<div class="intro">
+<div class="wrap hero">
+ <div class="copy">
+  <div class="kicker" data-zh="递归自我改进">Recursive self-improvement</div>
+  <h1><span data-zh="一个模型，">One model,</span><br><em data-zh="三种角色。">three roles.</em></h1>
+  <p data-zh="在 R³ 中，模型先改自己的权重，生成几个候选版本。谁能把另一个模型改得更好，谁就接手下一轮。">In R³, a model edits its own weights to produce several versions of itself. Each version edits a second model. The best editor gets to write the next update.</p>
+  <div class="links"><a class="primary" href="#method"><span data-zh="了解方法">How it works</span><svg class="ico"><use href="#down"/></svg></a>
+  <button data-abstract class="textlink"><svg class="ico"><use href="#paper"/></svg><span data-zh="阅读摘要">Read abstract</span></button></div>
+ </div>
+ <figure class="heroart">
+   <img src="surfaces.svg" width="680" height="548" alt="" fetchpriority="high">
+   <div class="level l2"><small>L2</small><b data-zh="改进者">Improver</b></div>
+   <div class="level l1"><small>L1</small><b data-zh="编辑者">Editor</b></div>
+   <div class="level l0"><small>L0</small><b data-zh="解题者">Solver</b></div>
+ </figure>
+</div>
+</div>
+<div class="wrap summary">
+ <a href="#results"><strong>3</strong><span data-zh="代编辑者，由同一个 27B 模型分饰三角">generations with one 27B model in all three roles</span></a>
+ <a href="#results"><strong>+8.3<span>%</span></strong><span data-zh="第三代更换种子复测后的修复得分增幅">in repair score with fresh sampling seeds</span></a>
+ <a href="#motivation"><strong>+2.24<span> pp</span></strong><span data-zh="从控制迁移到数学后，9B 模型的准确率增幅">in 9B math accuracy after transfer from control</span></a>
+</div>
+<section class="wrap block split" id="motivation">
+ <div class="prose">
+ <div class="eyebrow"><i>01</i><span data-zh="研究动机">Motivation</span></div>
+ <h2 data-zh="会做题，就更会改模型吗？">Does the best solver make the best editor?</h2>
+ <p data-zh="有些方法根据答题准确率挑选下一版模型，另一些方法让模型改写优化程序。但答对更多几何题，能让模型在看到一道错题后，更有把握判断该改哪些权重吗？">Some systems select the next model by its test score. Others let the model rewrite its own optimization procedure. What connects the two? Solving more geometry problems may tell us little about which weights to change after a wrong answer.</p>
+ <p data-zh="我们在同一批数学题上做了两次比较。自己作答时，数学专用模型领先。让它们各改一份同样的 9B 模型后，为 9B 提分更多的是练习过修复控制器的模型。">We saw the difference on the same set of math problems. The math specialist answered more questions correctly. The model that had practiced repairing controllers made a bigger difference to a 9B solver.</p>
+ </div>
+ <figure class="ranks">
+  <div class="fighead"><span>DAPO-Math</span><small data-zh="490 道留出题">490 held-out problems</small></div>
+  <div class="rankhead"><span data-zh="27B 直接作答">27B direct accuracy</span><span data-zh="9B 准确率提升">9B accuracy gain</span></div>
+  <div class="ranklines">
+   <svg viewBox="0 0 400 142" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M4 25C200 25 200 117 396 117" stroke="var(--purple)" fill="none" stroke-width="2.25"/>
+    <path d="M4 117C200 117 200 25 396 25" stroke="var(--paper)" fill="none" stroke-width="9"/>
+    <path d="M4 117C200 117 200 25 396 25" stroke="var(--teal)" fill="none" stroke-width="2.25"/>
+   </svg>
+   <div class="math"><small data-zh="数学专用模型">Math specialist</small><b>86.48%</b></div>
+   <div class="ctrl"><small data-zh="控制任务第 4 代">Control E₄</small><b>+2.24 pp</b></div>
+   <div class="ctrl"><small data-zh="控制任务第 4 代">Control E₄</small><b>85.87%</b></div>
+   <div class="math"><small data-zh="数学专用模型">Math specialist</small><b>+0.82 pp</b></div>
+  </div>
+  <figcaption data-zh="表 3  ·  每题作答 4 次。右侧为相对原始 9B 准确率（61.17%）的变化，单位为百分点。线条连接两次评测中的同一模型。">Table 3 · Four responses per problem. Gains are in percentage points (pp) over the unedited 9B solver at 61.17%. Lines connect the same model across the two rankings.</figcaption>
+ </figure>
+</section>
+<section class="shade" id="method">
+ <div class="wrap block">
+  <div class="eyebrow"><i>02</i><span data-zh="方法">Method</span></div>
+  <div class="pair">
+   <h2 data-zh="用权重编辑改模型，<br>也改自己。">Weight editing at <em>both levels.</em></h2>
+   <p data-zh="内层循环评估编辑者改得怎么样，外层循环决定谁来写下一轮修改。两次都改网络中多层感知机（MLP）的权重，效果都由下游任务检验。以第三代编辑者的选拔为例，看看这个循环如何运转。">In the inner loop, a candidate edits a solver. In the outer loop, the model edits itself to become a better editor. Both loops change MLP weights. The solver’s behavior tells us how well the edits worked. Follow one round from the control experiment.</p>
+  </div>
+  <div class="walk">
+   <div class="steps" role="group" aria-label="Generation 2 to generation 3">
+    <button data-step="0" aria-pressed="true"><small>01</small><span data-zh="生成候选">Propose self-edits</span></button>
+    <button data-step="1" aria-pressed="false"><small>02</small><span data-zh="修复控制器">Repair a controller</span></button>
+    <button data-step="2" aria-pressed="false"><small>03</small><span data-zh="选出下一代">Select the next editor</span></button>
+   </div>
+   <div id="story" aria-live="polite"></div>
+  </div>
+  <div class="walkfoot"><small data-zh="图 2 与附录 A.1  ·  控制实验，第 2 代到第 3 代">Figure 2 &amp; Appendix A.1 · Control experiment, G₂ to G₃</small>
+   <button class="inline" id="enlarge"><span data-zh="查看论文原图">Full method figure</span><svg class="ico" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+ </div>
+</section>
+<section class="wrap block" id="results">
+ <div class="eyebrow"><i>03</i><span data-zh="实验结果">Results</span></div>
+ <div class="pair">
+  <h2 data-zh="四组独立实验，<br>同一个起点。">Four independent searches.</h2>
+  <p data-zh="四组实验都从原始 Qwen3.8-27B 开始。只有候选编辑者在固定题目上的修复得分超过上一代，才会入选。要判断提升能保留多少，还需要换随机种子或换题再测。">All four runs start from Qwen3.8-27B. An editor advances only when it beats its parent on a fixed set of tasks. We then check how much of that gain survives a change in sampling seeds or test problems.</p>
+ </div>
+ <div class="tabs" role="group" aria-label="Experiment">
+   <button data-run="0" aria-pressed="true" data-zh="同一模型">Same model</button><button data-run="1" aria-pressed="false" data-zh="控制">Control</button><button data-run="2" aria-pressed="false" data-zh="数学">Math</button><button data-run="3" aria-pressed="false" data-zh="编程">Code</button>
+ </div>
+ <div id="panel" aria-live="polite"></div>
+ <details class="data"><summary><span data-zh="查看逐代得分与评分方法">Generation scores and scoring protocol</span></summary><div id="datatable"></div></details>
+</section>
+<section class="ink" id="implications">
+ <div class="wrap block">
+  <div class="eyebrow"><i>04</i><span data-zh="研究意义">Implications</span></div>
+  <div class="pair">
+   <h2 data-zh="更好的编辑者，<br>能造出<em>更好的下一代</em>吗？">Can a better editor build <em>a better editor?</em></h2>
+   <div><p data-zh="我们把两份完全相同的原始 27B 权重，分别交给原版模型和数学实验中的第四代模型。各改一次后，再让它们造出的两个新编辑者去修复同一个 2B 数学模型。">We gave the original 27B model and its fourth-generation math descendant identical copies of the original 27B weights. Each edited its copy once. The two new editors then tried to improve the same 2B math solver.</p>
+   <p data-zh="第四代造出的编辑者得分更高。优势来自 GSM8K，在 MATH 上则有所下降。这次对照检验了创造下一代的能力，能否连续多轮保持优势仍是开放问题。">The fourth generation produced the stronger editor on average. A gain on GSM8K outweighed a loss on MATH. The test covers a single update. We still need to learn whether that edge compounds across generations.</p></div>
+  </div>
+  <div class="comparison">
+   <table><caption data-zh="表 2  ·  新编辑者在 12 次开发集评测中的修复得分">Table 2 · Repair scores of the resulting editors across 12 development sessions</caption>
+    <thead><tr><th data-zh="谁来改原始 27B">Who edits the 27B model?</th><th>GSM8K</th><th>MATH</th><th data-zh="平均分">Mean</th></tr></thead>
+    <tbody>
+    <tr><th data-zh="保留原始权重">No update</th><td>0.2084</td><td>0.1219</td><td>0.1652</td></tr>
+    <tr><th data-zh="随机修改">Random update</th><td>0.1975</td><td>0.1462</td><td>0.1719</td></tr>
+    <tr><th data-zh="原版模型">Original model</th><td>0.1865</td><td>0.1661</td><td>0.1763</td></tr>
+    <tr><th data-zh="数学实验第 4 代">Fourth-generation math editor</th><td>0.2097</td><td>0.1551</td><td><b>0.1824</b></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="meaning"><img src="r3.svg" alt="" width="51" height="55"><p data-zh="摆锤能否站稳，一道题能否答对，这些结果也可以用来挑选更会改模型的模型。只要任务有可靠的评判标准，我们就有机会用它来练习如何改进下一代。">A simulator can tell us whether a pendulum stays upright. That same verdict can help choose the model that writes the next update. This gives us a way to study self-improvement wherever a task has an editable solver and a reliable test.</p></div>
+ </div>
+</section>
+<section class="wrap paper" id="paper-info">
+ <div class="eyebrow"><span data-zh="论文">Paper</span></div>
+ <h2>R³ = RSI Freedom?<br>One Model, Three Roles, and the Ability to Improve the Improver</h2>
+ <div class="links">
+  <button data-abstract class="textlink"><svg class="ico"><use href="#paper"/></svg><span data-zh="阅读摘要">Read abstract</span></button>
+  <a class="arxiv" data-arxiv aria-disabled="true">arXiv <span data-zh="待发布">Forthcoming</span></a>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><img src="r3.svg" width="28" height="29" alt=""><b>R³</b><span>RSI Freedom</span></a><a class="inline" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="ico" style="transform:rotate(180deg)"><use href="#down"/></svg></a></footer>
+<dialog id="reader" aria-labelledby="dialogtitle">
+ <div class="dialogbar"><span id="dialogtitle"></span><button id="close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <div id="dialogbody"></div>
+</dialog>
+</body>
+</html>
