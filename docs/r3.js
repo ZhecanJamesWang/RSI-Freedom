@@ -177,7 +177,7 @@ function highlight(){
 addEventListener('scroll',highlight,{passive:true});highlight();
 
 // The film loads only on request. Inline captions keep English subtitles available offline.
-const captions = {"en": "WEBVTT\n\n00:00:00.800 --> 00:00:03.267\nR³. One model, three roles.\n\n00:00:03.400 --> 00:00:07.700\nWe set out to improve a model’s ability\nto make its own successor better.\n\n00:00:08.567 --> 00:00:12.100\nA math test tells us how often\na model gets the answer right.\n\n00:00:12.233 --> 00:00:15.200\nCan that same model look at\nanother solver’s mistakes\n\n00:00:15.233 --> 00:00:17.267\nand change its weights to fix them?\n\n00:00:18.133 --> 00:00:22.533\nIn R³, the current model reads records\nof its own failed repairs.\n\n00:00:22.667 --> 00:00:26.900\nIt writes code to change selected weights\nin separate copies of itself.\n\n00:00:26.933 --> 00:00:29.333\nEach copy gets a turn as the editor.\n\n00:00:30.200 --> 00:00:33.933\nTake one controller that struggles\nto swing a pendulum upright.\n\n00:00:34.067 --> 00:00:36.133\nBy changing just 12 parameters,\n\n00:00:36.167 --> 00:00:40.067\none editor rescued 97 of 100 failed starts.\n\n00:00:40.300 --> 00:00:42.967\nIt kept all 100 previous successes.\n\n00:00:43.000 --> 00:00:46.433\nTracking both numbers shows\nwhether the fix comes at a cost.\n\n00:00:47.300 --> 00:00:50.033\nOne controller tells only part of the story.\n\n00:00:50.067 --> 00:00:53.867\nSo we compared the editors\nacross 120 controllers.\n\n00:00:54.000 --> 00:00:55.800\nOnly one beat its parent.\n\n00:00:55.833 --> 00:00:57.700\nThat editor earned the next turn,\n\n00:00:57.733 --> 00:01:00.567\nand used the same skill\nto change its own weights.\n\n00:01:01.433 --> 00:01:04.300\nWe ran four searches\nfrom the same starting model.\n\n00:01:04.333 --> 00:01:08.200\nEach promoted editor had to beat\nits parent on a fixed test.\n\n00:01:08.333 --> 00:01:10.667\nRising scores follow from that rule.\n\n00:01:10.700 --> 00:01:14.500\nThe real test is what carries over\nwhen we change the conditions.\n\n00:01:15.367 --> 00:01:18.600\nHere, copies of the same model\nplayed all three roles.\n\n00:01:18.633 --> 00:01:21.567\nWe repeated the edits\nwith fresh random seeds.\n\n00:01:21.700 --> 00:01:25.800\nThe third generation still scored\n8.3% higher on repair.\n\n00:01:26.033 --> 00:01:29.200\nIts own accuracy in thinking mode\nbarely moved.\n\n00:01:29.233 --> 00:01:32.733\nA standard math test would have missed\nthe improvement in editing.\n\n00:01:33.600 --> 00:01:37.300\nFor code, we kept the edits\nand switched to new Python problems.\n\n00:01:37.433 --> 00:01:40.667\nThe pass rate rose by almost\none percentage point.\n\n00:01:40.700 --> 00:01:45.267\nOne pair of runs accounted for\n13 of the 14 extra passes.\n\n00:01:45.500 --> 00:01:47.667\nSome benefit reached new problems,\n\n00:01:47.700 --> 00:01:50.467\nbut it depended heavily\non which edit we tested.\n\n00:01:51.333 --> 00:01:52.600\nNow back to math.\n\n00:01:52.633 --> 00:01:55.700\nThe math specialist solved\nmore problems on its own.\n\n00:01:55.833 --> 00:02:00.100\nYet its edit added just 16 correct answers\nto the smaller solver.\n\n00:02:00.133 --> 00:02:03.767\nThe editor that practiced on controllers\nadded 44.\n\n00:02:04.000 --> 00:02:07.500\nChoosing the best solver would have\nmissed the best editor.\n\n00:02:07.533 --> 00:02:10.200\nHere, the skill carried over\nfrom control to math.\n\n00:02:11.067 --> 00:02:14.300\nCould the fourth generation\nalso create a better editor?\n\n00:02:14.333 --> 00:02:18.600\nWe gave it and the original model\nidentical weights to edit once.\n\n00:02:18.733 --> 00:02:22.233\nThe fourth generation produced\nthe stronger editor on average.\n\n00:02:22.267 --> 00:02:26.500\nIts gains on one math benchmark\noutweighed a loss on the other.\n\n00:02:26.733 --> 00:02:29.300\nBoth copies started with identical weights.\n\n00:02:29.333 --> 00:02:32.233\nThat lets us trace the difference\nto a single update.\n\n00:02:33.100 --> 00:02:38.633\nIn R³, even a task like balancing a pendulum\ncan help us choose a better editor.\n\n00:02:38.767 --> 00:02:42.000\nThe winner can then use the same skill\nto improve itself.\n\n00:02:42.033 --> 00:02:44.867\nThat’s what connects one generation\nto the next.\n"};
+const captions = {"en": "WEBVTT\n\n00:00:00.800 --> 00:00:03.267\nR³. One model, three roles.\n\n00:00:03.400 --> 00:00:07.400\nWhat should a model practice if we want it\nto get better at improving itself?\n\n00:00:08.267 --> 00:00:12.467\nGetting better at a task may tell us\nvery little about how to change a model.\n\n00:00:12.600 --> 00:00:14.933\nSo we make weight editing itself the task.\n\n00:00:14.967 --> 00:00:17.600\nThe parent and the child both practice it.\n\n00:00:18.467 --> 00:00:21.267\nThe parent edits the weights\nof a copy of itself.\n\n00:00:21.300 --> 00:00:24.600\nThat copy becomes a candidate editor,\nthe child.\n\n00:00:24.733 --> 00:00:26.933\nThe child edits the solver’s weights.\n\n00:00:26.967 --> 00:00:30.867\nBoth agents study failures and decide\nwhich weights to change.\n\n00:00:31.100 --> 00:00:33.467\nWe test the solver to judge both edits.\n\n00:00:33.500 --> 00:00:35.600\nIf the best child beats its parent,\n\n00:00:35.633 --> 00:00:39.000\nit takes over and uses\nthat same skill on itself.\n\n00:00:39.867 --> 00:00:42.367\nHere’s one round from our control experiment.\n\n00:00:42.400 --> 00:00:45.933\nThe parent reviews records\nof its own failed repairs.\n\n00:00:46.067 --> 00:00:50.133\nIt writes code to change selected weights\nin five copies of itself.\n\n00:00:50.167 --> 00:00:52.733\nEach copy gets a turn as the editor.\n\n00:00:53.600 --> 00:00:57.333\nTake one controller that struggles\nto swing a pendulum upright.\n\n00:00:57.467 --> 00:00:59.533\nBy changing just 12 parameters,\n\n00:00:59.567 --> 00:01:03.467\none editor rescued 97 of 100 failed starts.\n\n00:01:03.700 --> 00:01:06.367\nIt kept all 100 previous successes.\n\n00:01:06.400 --> 00:01:09.833\nTracking both numbers shows\nwhether the fix comes at a cost.\n\n00:01:10.700 --> 00:01:13.433\nOne controller tells only part of the story.\n\n00:01:13.467 --> 00:01:17.267\nSo we compared the editors\nacross 120 controllers.\n\n00:01:17.400 --> 00:01:19.200\nOnly one beat its parent.\n\n00:01:19.233 --> 00:01:21.100\nThat editor earned the next turn,\n\n00:01:21.133 --> 00:01:23.967\nand used the same skill\nto change its own weights.\n\n00:01:24.833 --> 00:01:27.700\nWe ran four searches\nfrom the same starting model.\n\n00:01:27.733 --> 00:01:31.600\nEach promoted editor had to beat\nits parent on a fixed test.\n\n00:01:31.733 --> 00:01:34.067\nRising scores follow from that rule.\n\n00:01:34.100 --> 00:01:37.900\nThe real test is what carries over\nwhen we change the conditions.\n\n00:01:38.767 --> 00:01:42.000\nHere, copies of the same model\nplayed all three roles.\n\n00:01:42.033 --> 00:01:44.967\nWe repeated the edits\nwith fresh random seeds.\n\n00:01:45.100 --> 00:01:49.200\nThe third generation still scored\n8.3% higher on repair.\n\n00:01:49.433 --> 00:01:52.600\nIts own accuracy in thinking mode\nbarely moved.\n\n00:01:52.633 --> 00:01:56.133\nA standard math test would have missed\nthe improvement in editing.\n\n00:01:57.000 --> 00:02:00.700\nFor code, we kept the edits\nand switched to new Python problems.\n\n00:02:00.833 --> 00:02:04.067\nThe pass rate rose by almost\none percentage point.\n\n00:02:04.100 --> 00:02:08.667\nOne pair of runs accounted for\n13 of the 14 extra passes.\n\n00:02:08.900 --> 00:02:11.067\nSome benefit reached new problems,\n\n00:02:11.100 --> 00:02:13.867\nbut it depended heavily\non which edit we tested.\n\n00:02:14.733 --> 00:02:16.000\nNow back to math.\n\n00:02:16.033 --> 00:02:19.100\nThe math specialist solved\nmore problems on its own.\n\n00:02:19.233 --> 00:02:23.500\nYet its edit added just 16 correct answers\nto the smaller solver.\n\n00:02:23.533 --> 00:02:27.167\nThe editor that practiced on controllers\nadded 44.\n\n00:02:27.400 --> 00:02:30.900\nChoosing the best solver would have\nmissed the best editor.\n\n00:02:30.933 --> 00:02:33.600\nHere, the skill carried over\nfrom control to math.\n\n00:02:34.467 --> 00:02:39.133\nCould the fourth generation from our math\nexperiment also produce a better editor?\n\n00:02:39.267 --> 00:02:43.133\nWe gave it and the original model\nidentical weights to edit once.\n\n00:02:43.167 --> 00:02:47.000\nThen we tested the two new editors\non the same math solver.\n\n00:02:47.233 --> 00:02:49.867\nThe fourth generation wrote\nthe stronger editor.\n\n00:02:49.900 --> 00:02:53.500\nIts gain on one benchmark\noutweighed a loss on the other.\n\n00:02:54.367 --> 00:02:57.833\nThat’s what connects the two levels\nof recursive self-improvement.\n\n00:02:57.967 --> 00:03:00.667\nA task as simple as balancing a pendulum\n\n00:03:00.700 --> 00:03:04.367\ncan help us choose a model that gets\nbetter at improving itself.\n"};
 const film = $('#cinema'), player = $('#player');
 let cc='en',fullscreen=false;
 const seconds=ts=>ts.split(':').reduce((t,n)=>60*t+Number(n),0);
@@ -234,3 +234,110 @@ $('[data-film]').onclick=watchFilm;
 $('#film-close').onclick=()=>film.close();
 film.onclose=()=>player.pause();
 film.addEventListener('click',e=>{if(e.target===film)film.close()});
+
+// The page and the film share this diagram. All coordinates are in design units.
+function drawR3Flow(ctx,{clock=0,phase=[1,1,1,1],zh=false,small=false,web=false,motion=true}={}){
+ const c=ctx,purple='#6642ce',blue='#2651d4',green='#008577',dark='#14213d',gray='#465b7c',cols=[purple,blue,green]
+ const f=(u,v)=>zh?v:u, clamp=x=>Math.min(1,Math.max(x,0)), ease=x=>clamp(x)**2*(3-2*clamp(x));
+ const font=(type,size)=>web?((type===1?'600 ':type===2?'400 ':'500 ')+size+'px '+(type===2?'News, Georgia':'DM, Arial')+', sans-serif'):size+'px '+['Med','Strong','Book'][type]
+ function text(copy,x,y,size,col=dark,type=0,align='center'){
+ c.fillStyle=col;c.font=font(type,size);c.textAlign=align;c.textBaseline='alphabetic';c.fillText(copy,x,y)}
+ const fade=(a,fn)=>{if(a<=0)return;c.save();c.globalAlpha*=clamp(a);fn();c.restore()}
+ function stroke(path,col,width,dash){c.beginPath();path();c.strokeStyle=col;c.lineWidth=width;if(dash)c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function marker(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function head(x,y,a,col,w=2.8){c.save();c.translate(x,y);c.rotate(a);stroke(()=>{c.moveTo(-11,-7);c.lineTo(0,0);c.lineTo(-11,7)},col,w);c.restore()}
+ function sheet(x,y,k,s){
+ c.save();c.translate(x,y);c.scale(s,s)
+ const pc=cols[k],ph=.48+k*.77+(motion?.35*Math.sin(clock*1.13):0);
+ const pt=(u,v)=>[u*74+v*44,-u*18+v*30-22*Math.sin(3.2*u+1.16*v+ph)*Math.cos(1.12*v-.16)-6*Math.sin(3*v+u)]
+ const curve=(n,fn)=>{c.beginPath();for(let i=0;i<=n;i++)c[i?'lineTo':'moveTo'](...fn(i/n))}
+ curve(4*36,q=>{let j=Math.min(3,Math.floor(q*4)),t=(q*4-j)*2-1;return pt(...[[t,-1],[1,t],[-t,1],[-1,-t]][j])})
+ c.fillStyle=['#f0eaff','#e4eeff','#daf8f1'][k];c.fill();c.strokeStyle=pc;c.lineWidth=1.3;c.stroke()
+ const grad=c.createLinearGradient(-105,0,125,0)
+ grad.addColorStop(0,pc);grad.addColorStop(.52,['#a687ff','#82a9ff','#4fd9ba'][k]);grad.addColorStop(1,pc)
+ for(let j=0;j<2;j++){
+ c.beginPath()
+ for(let n=0;n<=30;n++){let v=n/15-1;for(let m=0;m<=28;m++){let u=m/14-1;c[m?'lineTo':'moveTo'](...(j?pt(u,v):pt(v,u)))}}
+ c.strokeStyle=grad;c.lineWidth=.94;c.stroke()}
+ for(const pt2 of [[-.73,-.26],[.52,.32],[.78,-.73]]){let [u,v]=pt(...pt2);marker(u,v,4.6,'white');marker(u,v,3.2,pc)}
+ c.restore()}
+ function patch(x,y,co,scale=1){
+ c.save();c.translate(x,y);c.scale(scale,scale)
+ for(let k=0;k<12;k++){c.beginPath();c.roundRect(k%4*8-15,(k/4|0)*8-11,6,6,1.15);c.fillStyle=[1,3,5,8,10].includes(k)?co:'#b4c6ee';c.fill()}
+ c.restore()}
+ const role=[f('Parent','母模型'),f('Child','子模型'),f('Solver','任务模型')],act=[f('Improves the editor','让子模型更会改权重'),f('Improves the solver','让任务模型表现更好'),f('Performs the task','执行下游任务')];
+ const edits=f('Edit MLP weights','修改 MLP 权重'), feedback=f('Score the repair','根据任务表现评分'),replace=f('Best child takes over','胜出的子模型接任');
+ c.save();c.lineJoin='round';c.lineCap='round';
+ if(!small){
+ const X=[183,640,1097],cy=148;
+ for(let i=0;i<3;i++){
+ let a=i===0?1:phase[i-1];
+ fade(.14+.86*a,()=>{sheet(X[i],cy,i,.90);text(role[i],X[i],59,zh?32:40,cols[i],zh?1:2);text(act[i],X[i],250,22,gray)})}
+ for(let i=0;i<2;i++){
+ let left=X[i]+128,right=X[i+1]-128,m=(left+right)/2,a=phase[i];
+ fade(a,()=>{
+ text(edits,m,cy-39,21,blue,1)
+ stroke(()=>{c.moveTo(left,cy);c.lineTo(right,cy)},blue,2.4);head(right,cy,0,blue)
+ let q=motion?(Math.sin(clock*1.25-1)*.46+.5):.5,x=left+30+(right-left-60)*q;
+ if(!web&&a<1)x=left+30+(right-left-60)*a*q
+ c.fillStyle=web?'#fcfdff':'#fbfcff';c.fillRect(x-21,cy-15,42,30);patch(x,cy,blue)})}
+ for(let i=0;i<2;i++){
+ let a=phase[3-i],right=i?X[2]:X[1]-13,left=i?X[1]+13:X[0],bottom=331,top=275,col=i?green:purple
+ fade(a,()=>{
+ stroke(()=>{c.moveTo(right,top);c.arcTo(right,bottom,right-25,bottom,21);c.arcTo(left,bottom,left,top,21);c.lineTo(left,top)},col,2.4,i?[6,7]:null)
+ head(left,top,-Math.PI/2,col,2.4)
+ if(motion){let t=(clock*.21+(i?.15:.63))%1;marker(right-25-(right-left-50)*t,bottom,4.9,col)}
+ text(i?feedback:replace,(right+left)/2,310,21,col,1)})}
+ }else{
+ const x=86,ys=[66,253,440],left=18,right=318;
+ for(let i=0;i<3;i++){
+ const y=ys[i];fade(i===0?1:.14+.86*phase[i-1],()=>{sheet(x,y,i,.49);text(role[i],163,y-3,zh?23:29,cols[i],zh?1:2,'left');text(act[i],163,y+22,15.5,gray,0,'left')})
+ if(i<2)fade(phase[i],()=>{stroke(()=>{c.moveTo(x,y+39);c.lineTo(x,y+146)},blue,2);head(x,y+146,Math.PI/2,blue,2)
+ c.fillStyle='#fcfdff';c.fillRect(x-14,y+77,28,31);patch(x,y+92,blue,.75);text(edits,x+24,y+98,16,blue,1,'left')})}
+ const col=purple
+ fade(phase[2],()=>{stroke(()=>{c.moveTo(312,ys[2]);c.arcTo(343,ys[2],343,ys[1],16);c.arcTo(343,ys[1],312,ys[1],16);c.lineTo(312,ys[1])},green,1.9,[5,6]);head(312,ys[1],Math.PI,green,2)})
+ fade(phase[3],()=>{stroke(()=>{c.moveTo(29,ys[1]);c.arcTo(6,ys[1],6,ys[0],14);c.arcTo(6,ys[0],29,ys[0],14);c.lineTo(29,ys[0])},col,1.9);head(29,ys[0],0,col,2)})
+ for(let i=0;i<2;i++){
+ fade(phase[3-i],()=>{c.save();c.translate(i?336:13,i?347:159);c.rotate(-Math.PI/2)
+ c.font=font(1,13);let label=i?f('Score the repair','根据任务表现评分'):f('Winner takes over','胜出者接任')
+ let w=c.measureText(label).width;c.fillStyle='#fcfdff';c.fillRect(-w/2-4,-10,w+8,21)
+ text(label,0,4,13,i?green:col,1);c.restore()})}
+ }
+ c.restore()
+}
+
+function mountR3Flow(){
+ const canvas=$('#loop'), c=canvas.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let mobile=false,scale=1,anim=0,began=0,seen=false;
+ const phases=[.3,2.42,4.83,6.86];
+ function paint(time=10,run=false){
+  const phase=phases.map(s=>{let t=Math.max(0,Math.min(1,(time-s)/.94));return t*t*(3-2*t)});
+  c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,canvas.width/scale,canvas.height/scale);
+  drawR3Flow(c,{clock:time,phase,zh:language(),small:mobile,web:true,motion:run});
+  canvas.setAttribute('aria-label',tt('The parent edits a copy of itself. Each child edits a solver. The best child takes over if it beats its parent.','母模型修改自己的副本，得到候选子模型。子模型修改任务模型。如果最好的子模型超过母模型，它就成为下一轮的母模型。'));
+ }
+ function fit(){
+  mobile=matchMedia('(max-width:830px)').matches;
+  const w=mobile?350:1280,h=mobile?500:365;
+  scale=Math.max(2,Math.min(3,Math.ceil(devicePixelRatio*canvas.clientWidth/w)));
+  canvas.width=w*scale;canvas.height=h*scale;
+  paint();
+ }
+ function play(){
+  cancelAnimationFrame(anim);began=performance.now();
+  function update(now){
+   const t=(now-began)*.001;
+   if(t<10.2){paint(t,true);anim=requestAnimationFrame(update)}else paint();
+  }
+  anim=requestAnimationFrame(update);
+ }
+ const io=new IntersectionObserver(([e])=>{
+  if(e.isIntersecting && e.intersectionRatio>=.46 && !seen){seen=true;if(!reduce.matches)play()}
+  if(!e.isIntersecting&&seen){cancelAnimationFrame(anim);paint()}
+ },{threshold:[0,.48]});
+ $('#replay').onclick=()=>{canvas.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});play()};
+ fit();io.observe(canvas);new ResizeObserver(fit).observe(canvas);
+ document.fonts.ready.then(fit);
+ new MutationObserver(()=>paint()).observe(document.documentElement,{attributeFilter:['lang']});
+}
+mountR3Flow();

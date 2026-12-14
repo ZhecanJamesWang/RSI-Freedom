@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fafbfe">
 <title>R³ — RSI Freedom | One Model, Three Roles</title>
-<meta name="description" content="A model edits its own weights to get better at editing other models. Explore the R³ framework and its experiments on control, math, and code.">
+<meta name="description" content="In R³, a model uses the same skill to improve a solver and to improve itself. Both the parent and the child edit neural network weights.">
 <meta property="og:title" content="R³ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver">
-<meta property="og:description" content="Can repairing a pendulum controller help a language model become a better editor? A study of recursive self-improvement through weight editing.">
+<meta property="og:description" content="The skill that improves the solver can also improve the editor. R³ connects downstream performance and recursive self-improvement through weight editing.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://zhecanjameswang.github.io/RSI-Freedom/social.png">
 <link rel="icon" href="r3.svg" type="image/svg+xml">
@@ -28,8 +28,8 @@
 <div class="wrap bar">
 <a href="#top" class="brand" aria-label="R³ RSI Freedom"><img width="38" height="40" src="r3.svg" alt=""><b>R³</b><span>RSI Freedom</span></a>
 <nav id="nav" aria-label="Sections">
- <a href="#motivation" data-zh="研究动机">Motivation</a>
- <a href="#method" data-zh="方法">Method</a>
+ <a href="#motivation" data-zh="核心思路">Core idea</a>
+ <a href="#method" data-zh="实例">Example</a>
  <a href="#results" data-zh="实验结果">Results</a>
  <a href="#implications" data-zh="研究意义">Implications</a>
  <a href="#paper-info" data-zh="论文">Paper</a>
@@ -47,9 +47,9 @@
  <div class="copy">
   <div class="kicker" data-zh="递归自我改进">Recursive self-improvement</div>
   <h1><span data-zh="一个模型，">One model,</span><br><em data-zh="三种角色。">three roles.</em></h1>
-  <p data-zh="在 R³ 中，模型先改自己的权重，生成几个候选版本。谁能把另一个模型改得更好，谁就接手下一轮。">In R³, a model edits its own weights to produce several versions of itself. Each version edits a second model. The best editor gets to write the next update.</p>
-  <div class="links"><a class="primary" href="#method"><span data-zh="了解方法">How it works</span><svg class="ico"><use href="#down"/></svg></a>
-  <a href="r3-film.mp4" class="textlink watch" data-film aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg><span data-zh="观看短片">Watch film</span><small>2:46</small></a></div>
+  <p data-zh="在 R³ 中，模型帮另一个模型改权重时，练的正是改进自己所需的本领。我们让更会改模型的版本接手下一轮，继续改进自己。">When a model edits another model’s weights, it practices the very skill it needs to improve itself. In R³, the better editor gets to write the next generation.</p>
+  <div class="links"><a class="primary" href="#motivation"><span data-zh="了解方法">How it works</span><svg class="ico"><use href="#down"/></svg></a>
+  <a href="r3-film.mp4" class="textlink watch" data-film aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg><span data-zh="观看短片">Watch film</span><small>3:06</small></a></div>
  </div>
  <figure class="heroart">
    <img src="surfaces.svg" width="680" height="548" alt="" fetchpriority="high">
@@ -59,41 +59,27 @@
  </figure>
 </div>
 </div>
-<div class="wrap summary">
- <a href="#results"><strong>3</strong><span data-zh="代编辑者，由同一个 27B 模型分饰三角">generations with one 27B model in all three roles</span></a>
- <a href="#results"><strong>+8.3<span>%</span></strong><span data-zh="第三代更换种子复测后的修复得分增幅">in repair score with fresh sampling seeds</span></a>
- <a href="#motivation"><strong>+2.24<span> pp</span></strong><span data-zh="从控制迁移到数学后，9B 模型的准确率增幅">in 9B math accuracy after transfer from control</span></a>
-</div>
-<section class="wrap block split" id="motivation">
- <div class="prose">
- <div class="eyebrow"><i>01</i><span data-zh="研究动机">Motivation</span></div>
- <h2 data-zh="会做题，就更会改模型吗？">Does the best solver make the best editor?</h2>
- <p data-zh="有些方法根据答题准确率挑选下一版模型，另一些方法让模型改写优化程序。但答对更多几何题，能让模型在看到一道错题后，更有把握判断该改哪些权重吗？">Some systems select the next model by its test score. Others let the model rewrite its own optimization procedure. What connects the two? Solving more geometry problems may tell us little about which weights to change after a wrong answer.</p>
- <p data-zh="我们在同一批数学题上做了两次比较。自己作答时，数学专用模型领先。让它们各改一份同样的 9B 模型后，为 9B 提分更多的是练习过修复控制器的模型。">We saw the difference on the same set of math problems. The math specialist answered more questions correctly. The model that had practiced repairing controllers made a bigger difference to a 9B solver.</p>
+<section class="wrap block" id="motivation">
+ <div class="eyebrow"><i>01</i><span data-zh="核心思路">Core idea</span></div>
+ <div class="pair">
+  <h2 data-zh="母模型和子模型，<br>练的是<em>同一项本领。</em>">One skill connects <em>parent and child.</em></h2>
+  <p data-zh="单看任务得分，很难判断一个模型是否更会改进自己。R³ 让母模型和子模型都从失败记录出发，判断该改哪些权重。母模型改自己的副本，得到几个候选子模型。每个子模型再去改同一个任务模型的独立副本。">Success on a task alone tells us little about how well a model can improve itself. In R³, both agents look at failures and decide which weights to change. The parent edits copies of itself to create candidate children. Each child edits a fresh copy of the same solver.</p>
  </div>
- <figure class="ranks">
-  <div class="fighead"><span>DAPO-Math</span><small data-zh="490 道留出题">490 held-out problems</small></div>
-  <div class="rankhead"><span data-zh="27B 直接作答">27B direct accuracy</span><span data-zh="9B 准确率提升">9B accuracy gain</span></div>
-  <div class="ranklines">
-   <svg viewBox="0 0 400 142" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M4 25C200 25 200 117 396 117" stroke="var(--purple)" fill="none" stroke-width="2.25"/>
-    <path d="M4 117C200 117 200 25 396 25" stroke="var(--paper)" fill="none" stroke-width="9"/>
-    <path d="M4 117C200 117 200 25 396 25" stroke="var(--teal)" fill="none" stroke-width="2.25"/>
-   </svg>
-   <div class="math"><small data-zh="数学专用模型">Math specialist</small><b>86.48%</b></div>
-   <div class="ctrl"><small data-zh="控制任务第 4 代">Control E₄</small><b>+2.24 pp</b></div>
-   <div class="ctrl"><small data-zh="控制任务第 4 代">Control E₄</small><b>85.87%</b></div>
-   <div class="math"><small data-zh="数学专用模型">Math specialist</small><b>+0.82 pp</b></div>
-  </div>
-  <figcaption data-zh="表 3  ·  每题作答 4 次。右侧为相对原始 9B 准确率（61.17%）的变化，单位为百分点。线条连接两次评测中的同一模型。">Table 3 · Four responses per problem. Gains are in percentage points (pp) over the unedited 9B solver at 61.17%. Lines connect the same model across the two rankings.</figcaption>
+ <figure class="loopfig">
+  <canvas width="1280" height="365" id="loop" role="img" aria-label="The parent edits a copy of itself. Each child edits a solver. Testing the solver determines which child becomes the next parent."></canvas>
+  <figcaption>
+   <div><strong data-zh="一次任务评测，检验两次修改。">One test evaluates both edits.</strong>
+   <p data-zh="检查任务模型改正了哪些错误、保住了哪些能力，就能比较各个子模型的修复效果，也能看出母模型哪一次自我修改更有效。最好的子模型如果超过母模型，就接手下一轮，用刚刚验证过的权重编辑能力改进自己。">The solver’s gains and losses tell us which child made the best repair. That also tells us which of the parent’s self-edits worked best. If the best child beats its parent, it takes over and applies the same skill to itself.</p></div>
+   <button class="inline" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg><span data-zh="重播循环">Replay loop</span></button>
+  </figcaption>
  </figure>
 </section>
 <section class="shade" id="method">
  <div class="wrap block">
-  <div class="eyebrow"><i>02</i><span data-zh="方法">Method</span></div>
+  <div class="eyebrow"><i>02</i><span data-zh="实例">Example</span></div>
   <div class="pair">
-   <h2 data-zh="用权重编辑改模型，<br>也改自己。">Weight editing at <em>both levels.</em></h2>
-   <p data-zh="内层循环评估编辑者改得怎么样，外层循环决定谁来写下一轮修改。两次都改网络中多层感知机（MLP）的权重，效果都由下游任务检验。以第三代编辑者的选拔为例，看看这个循环如何运转。">In the inner loop, a candidate edits a solver. In the outer loop, the model edits itself to become a better editor. Both loops change MLP weights. The solver’s behavior tells us how well the edits worked. Follow one round from the control experiment.</p>
+   <h2 data-zh="让摆锤站稳，<br>选出<em>下一代。</em>">One round with <em>a pendulum.</em></h2>
+   <p data-zh="控制器要把摆锤从不同的起点摆到竖直位置并保持平衡。我们先看一个子模型怎样修好这个控制器，再看所有候选在一整组控制器上的表现如何决定谁接手下一轮。">A controller must swing a pendulum upright and keep it balanced from different starting positions. Follow one child as it repairs this controller, then see how performance across a whole set of controllers determines which child takes over.</p>
   </div>
   <div class="walk">
    <div class="steps" role="group" aria-label="Generation 2 to generation 3">
@@ -113,19 +99,48 @@
   <h2 data-zh="四组独立实验，<br>同一个起点。">Four independent searches.</h2>
   <p data-zh="四组实验都从原始 Qwen3.8-27B 开始。只有候选编辑者在固定题目上的修复得分超过上一代，才会入选。要判断提升能保留多少，还需要换随机种子或换题再测。">All four runs start from Qwen3.8-27B. An editor advances only when it beats its parent on a fixed set of tasks. We then check how much of that gain survives a change in sampling seeds or test problems.</p>
  </div>
+<div class="summary">
+ <a href="#results"><strong>3</strong><span data-zh="代编辑者，由同一个 27B 模型分饰三角">generations with one 27B model in all three roles</span></a>
+ <a href="#results"><strong>+8.3<span>%</span></strong><span data-zh="第三代更换种子复测后的修复得分增幅">in repair score with fresh sampling seeds</span></a>
+ <a href="#transfer"><strong>+2.24<span> pp</span></strong><span data-zh="从控制迁移到数学后，9B 模型的准确率增幅">in 9B math accuracy after transfer from control</span></a>
+</div>
  <div class="tabs" role="group" aria-label="Experiment">
    <button data-run="0" aria-pressed="true" data-zh="同一模型">Same model</button><button data-run="1" aria-pressed="false" data-zh="控制">Control</button><button data-run="2" aria-pressed="false" data-zh="数学">Math</button><button data-run="3" aria-pressed="false" data-zh="编程">Code</button>
  </div>
  <div id="panel" aria-live="polite"></div>
  <details class="data"><summary><span data-zh="查看逐代得分与评分方法">Generation scores and scoring protocol</span></summary><div id="datatable"></div></details>
+<div class="split" id="transfer">
+ <div class="prose">
+ <div class="eyebrow"><span data-zh="跨任务迁移">Cross-domain transfer</span></div>
+ <h2 data-zh="会做题，就更会改模型吗？">Does the best solver make the best editor?</h2>
+ <p data-zh="在同一批数学题上，数学专用模型自己做题最准。让它们各改一份相同的 9B 模型，数学专用模型让它多答对了 16 次，控制任务选出的编辑者却让它多答对了 44 次。">The math specialist solved the most problems itself. When each model edited a copy of the same 9B solver, the specialist added 16 correct responses. The editor selected on control tasks added 44.</p>
+ <p data-zh="只按答题准确率挑模型，我们就会错过这次最有效的编辑者。它在修控制器时练习的权重编辑，也能用来改进数学模型。">Choosing by math accuracy alone would have missed the strongest editor in this comparison. The skill it practiced on controllers carried over to math.</p>
+ </div>
+ <figure class="ranks">
+  <div class="fighead"><span>DAPO-Math</span><small data-zh="490 道留出题">490 held-out problems</small></div>
+  <div class="rankhead"><span data-zh="27B 直接作答">27B direct accuracy</span><span data-zh="9B 准确率提升">9B accuracy gain</span></div>
+  <div class="ranklines">
+   <svg viewBox="0 0 400 142" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M4 25C200 25 200 117 396 117" stroke="var(--purple)" fill="none" stroke-width="2.25"/>
+    <path d="M4 117C200 117 200 25 396 25" stroke="var(--paper)" fill="none" stroke-width="9"/>
+    <path d="M4 117C200 117 200 25 396 25" stroke="var(--teal)" fill="none" stroke-width="2.25"/>
+   </svg>
+   <div class="math"><small data-zh="数学专用模型">Math specialist</small><b>86.48%</b></div>
+   <div class="ctrl"><small data-zh="控制任务第 4 代">Control E₄</small><b>+2.24 pp</b></div>
+   <div class="ctrl"><small data-zh="控制任务第 4 代">Control E₄</small><b>85.87%</b></div>
+   <div class="math"><small data-zh="数学专用模型">Math specialist</small><b>+0.82 pp</b></div>
+  </div>
+  <figcaption data-zh="表 3  ·  每题作答 4 次。右侧为相对原始 9B 准确率（61.17%）的变化，单位为百分点。线条连接两次评测中的同一模型。">Table 3 · Four responses per problem. Gains are in percentage points (pp) over the unedited 9B solver at 61.17%. Lines connect the same model across the two rankings.</figcaption>
+ </figure>
+</div>
 </section>
 <section class="ink" id="implications">
  <div class="wrap block">
   <div class="eyebrow"><i>04</i><span data-zh="研究意义">Implications</span></div>
   <div class="pair">
-   <h2 data-zh="更好的编辑者，<br>能造出<em>更好的下一代</em>吗？">Can a better editor build <em>a better editor?</em></h2>
-   <div><p data-zh="我们把两份完全相同的原始 27B 权重，分别交给原版模型和数学实验中的第四代模型。各改一次后，再让它们造出的两个新编辑者去修复同一个 2B 数学模型。">We gave the original 27B model and its fourth-generation math descendant identical copies of the original 27B weights. Each edited its copy once. The two new editors then tried to improve the same 2B math solver.</p>
-   <p data-zh="第四代造出的编辑者得分更高。优势来自 GSM8K，在 MATH 上则有所下降。这次对照检验了创造下一代的能力，能否连续多轮保持优势仍是开放问题。">The fourth generation produced the stronger editor on average. A gain on GSM8K outweighed a loss on MATH. The test covers a single update. We still need to learn whether that edge compounds across generations.</p></div>
+   <h2 data-zh="更会修模型，<br>也更会<em>改进编辑者。</em>">The stronger editor wrote <em>the better update.</em></h2>
+   <div><p data-zh="数学实验中，第四代之所以入选，是因为它更会修复 2B 解题模型。现在让它接手母模型的工作。原版和第四代各拿到一份相同的原始 27B 权重，各改一次，再让它们改出的两个新编辑者修复同一个 2B 模型。">We selected the fourth generation for how well it repaired a 2B math solver. Then we gave it the parent’s job. We gave it and the original model identical copies of the starting 27B weights to edit once. Their two new editors then repaired the same 2B solver.</p>
+   <p data-zh="第四代改出的编辑者平均修复分更高，GSM8K 上的优势超过了 MATH 上的损失。这次单步对照说明，按修复任务模型的本领选出的子模型，接任母模型、改进编辑者时也能占优。">The fourth generation produced the stronger editor on average. Its gain on GSM8K outweighed a loss on MATH. In this one-step test, the advantage carried over from improving a solver to improving the editor itself.</p></div>
   </div>
   <div class="comparison">
    <table><caption data-zh="表 2  ·  新编辑者在 12 次开发集评测中的修复得分">Table 2 · Repair scores of the resulting editors across 12 development sessions</caption>
@@ -138,7 +153,7 @@
     </tbody>
    </table>
   </div>
-  <div class="meaning"><img src="r3.svg" alt="" width="51" height="55"><p data-zh="摆锤能否站稳，一道题能否答对，这些结果也可以用来挑选更会改模型的模型。只要任务有可靠的评判标准，我们就有机会用它来练习如何改进下一代。">A simulator can tell us whether a pendulum stays upright. That same verdict can help choose the model that writes the next update. This gives us a way to study self-improvement wherever a task has an editable solver and a reliable test.</p></div>
+  <div class="meaning"><img src="r3.svg" alt="" width="51" height="55"><p data-zh="从让摆锤站稳，到让数学模型多答对几道题，任务给出衡量进步的尺度。用权重编辑把两层连起来，模型改进别人的本领，也有机会用来改进自己。">A task gives us a way to measure progress. Weight editing gives the model a skill it can use twice, first to improve a solver and then to improve its own ability to do so.</p></div>
  </div>
 </section>
 <section class="wrap paper" id="paper-info">
