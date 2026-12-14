@@ -49,7 +49,7 @@
   <h1><span data-zh="一个模型，">One model,</span><br><em data-zh="三种角色。">three roles.</em></h1>
   <p data-zh="在 R³ 中，模型先改自己的权重，生成几个候选版本。谁能把另一个模型改得更好，谁就接手下一轮。">In R³, a model edits its own weights to produce several versions of itself. Each version edits a second model. The best editor gets to write the next update.</p>
   <div class="links"><a class="primary" href="#method"><span data-zh="了解方法">How it works</span><svg class="ico"><use href="#down"/></svg></a>
-  <button data-abstract class="textlink"><svg class="ico"><use href="#paper"/></svg><span data-zh="阅读摘要">Read abstract</span></button></div>
+  <a href="r3-film.mp4" class="textlink watch" data-film aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg><span data-zh="观看短片">Watch film</span><small>2:09</small></a></div>
  </div>
  <figure class="heroart">
    <img src="surfaces.svg" width="680" height="548" alt="" fetchpriority="high">
@@ -154,6 +154,18 @@
 <dialog id="reader" aria-labelledby="dialogtitle">
  <div class="dialogbar"><span id="dialogtitle"></span><button id="close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
  <div id="dialogbody"></div>
+</dialog>
+<dialog id="cinema" aria-labelledby="film-label">
+ <div class="dialogbar"><span id="film-label" data-zh="R³ · 一个模型，三种角色">R³ · One model, three roles</span>
+  <button type="button" id="film-close" aria-label="Close film"><svg class="ico" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ </div>
+ <video id="player" playsinline controls preload="none" poster="social.png" aria-labelledby="film-label"></video>
+ <div id="film-text" aria-live="off"></div>
+ <div class="filmbar"><div role="group" aria-label="Subtitles">
+   <button data-cc="zh" lang="zh">中文</button>
+   <button data-cc="en" lang="en">English</button>
+   <button data-cc="off" data-zh="关闭字幕">Off</button>
+ </div><a href="r3-film.mp4" download="R3-film.mp4"><span data-zh="下载视频">Download film</span><svg class="ico"><use href="#down"/></svg></a></div>
 </dialog>
 </body>
 </html>

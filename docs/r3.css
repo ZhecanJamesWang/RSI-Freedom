@@ -275,3 +275,20 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:801px) and (max-width:940px){nav{gap:15px;font-size:14px}}
 @media(max-width:365px){.ranklines b{font-size:24px}.ranklines svg{inset-inline:88px;width:calc(100% - 176px)}.ranklines>div::after{left:85px}.ranklines>div:nth-of-type(even)::after{right:85px}}
 @media(max-width:450px){#implications h2:lang(zh){font-size:7.8vw}}
+
+.watch .ico{width:1.33em;height:1.33em;color:var(--blue)}
+.watch small{font-size:.83em;font-variant-numeric:tabular-nums;color:var(--muted,#526582)}
+.watch{white-space:nowrap}
+#cinema{width:min(96vw,1220px,calc((94dvh - 177px) * 16 / 9));max-width:96vw;max-height:97dvh}
+#cinema .dialogbar,#cinema .filmbar{padding:9px 19px;display:flex;align-items:center;justify-content:space-between}
+#film-close,.filmbar a{display:flex;align-items:center;gap:6px;padding:6px 0}
+.filmbar{font-size:14px;border-top:1px solid var(--line)}
+.filmbar div{display:flex;gap:19px;align-items:center}
+.filmbar button{padding:6px 0;color:var(--body);border-bottom:2px solid transparent}
+.filmbar [aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:600}
+#player{display:block;width:100%;aspect-ratio:16/9;background:var(--paper)}
+#film-text{background:#eff4fd;min-height:65px;padding:9px 18px;display:grid;place-items:center;font-size:clamp(16px,1.35vw,21px);line-height:1.33;text-align:center;text-wrap:balance;color:var(--ink);font-weight:500}#film-text[hidden]{display:none}
+#player::cue{font-family:DM, "PingFang SC", sans-serif;font-size:74%;background:#15213ddd;color:white}
+@media(max-width:500px){#cinema .dialogbar,#cinema .filmbar{padding:6px 13px;font-size:13px}.filmbar div{gap:14px}}
+@media(max-width:365px){.watch small{display:none}}
+@media(max-height:490px) and (orientation:landscape){#cinema{width:96vw}#cinema{max-width:135dvh}#cinema .dialogbar{padding:0 9px;font-size:13px}#cinema .filmbar{display:none}#player{height:73dvh;object-fit:contain}#film-text{min-height:45px;font-size:14px;padding:2px 11px}}

@@ -175,3 +175,58 @@ function highlight(){
  }
 }
 addEventListener('scroll',highlight,{passive:true});highlight();
+
+// The film loads only on request. Inline captions keep both languages available offline.
+const captions = {"en": "WEBVTT\n\n00:00:00.800 --> 00:00:03.267\nR³. One model, three roles.\n\n00:00:03.400 --> 00:00:07.700\nWe set out to improve a model’s ability\nto make its own successor better.\n\n00:00:08.567 --> 00:00:12.100\nA math test tells us how often\na model gets the answer right.\n\n00:00:12.233 --> 00:00:15.200\nCan that same model look at\nanother solver’s mistakes\n\n00:00:15.233 --> 00:00:17.267\nand change its weights to fix them?\n\n00:00:18.133 --> 00:00:22.533\nIn R³, the current model reads records\nof its own failed repairs.\n\n00:00:22.667 --> 00:00:26.900\nIt writes code to change selected weights\nin separate copies of itself.\n\n00:00:26.933 --> 00:00:29.333\nEach copy gets a turn as the editor.\n\n00:00:30.200 --> 00:00:33.967\nTake one controller that struggles\nto swing a pendulum upright.\n\n00:00:34.100 --> 00:00:36.800\nOne candidate changed 12 parameters.\n\n00:00:36.833 --> 00:00:39.800\nIt rescued 97 of 100 failed starts\n\n00:00:39.833 --> 00:00:42.033\nand kept every previous success.\n\n00:00:42.900 --> 00:00:47.433\nWe chose the next editor by averaging\nacross 120 controllers.\n\n00:00:47.567 --> 00:00:50.000\nOnly one candidate beat its parent.\n\n00:00:50.033 --> 00:00:53.667\nIt kept its changes and proposed\nthe next round of edits.\n\n00:00:54.533 --> 00:00:56.533\nWe ran four separate searches,\n\n00:00:56.567 --> 00:01:00.100\neach starting with the same 27B model.\n\n00:01:00.233 --> 00:01:02.667\nOnly better scores earned a promotion.\n\n00:01:02.700 --> 00:01:05.867\nSo we tested which gains held up\noutside selection.\n\n00:01:06.733 --> 00:01:10.800\nIn one experiment, copies of the same model\nplayed all three roles.\n\n00:01:10.933 --> 00:01:14.300\nWe changed the sampling seeds\nand repeated the edits.\n\n00:01:14.333 --> 00:01:18.567\nThe third generation scored 8.3%\nhigher than the original.\n\n00:01:19.433 --> 00:01:22.600\nFor code, we kept the edits\nand changed the problems.\n\n00:01:22.733 --> 00:01:27.767\nOn new Python problems, the pass rate\nrose by just under one percentage point.\n\n00:01:27.800 --> 00:01:30.933\nOne pair of runs accounted\nfor most of the gain.\n\n00:01:31.800 --> 00:01:33.200\nNow back to math.\n\n00:01:33.233 --> 00:01:36.200\nThe math specialist solved\nmore problems on its own.\n\n00:01:36.333 --> 00:01:40.900\nBut the editor from the control experiment\ngave a smaller solver the biggest lift,\n\n00:01:40.933 --> 00:01:43.233\nadding 44 correct answers.\n\n00:01:44.100 --> 00:01:48.400\nFinally, we gave the original model\nand its fourth-generation math editor\n\n00:01:48.433 --> 00:01:50.233\nidentical starting weights.\n\n00:01:50.367 --> 00:01:52.100\nEach could make one update.\n\n00:01:52.133 --> 00:01:55.467\nThe fourth generation produced\nthe better editor on average\n\n00:01:55.500 --> 00:01:57.367\nacross two math benchmarks.\n\n00:01:58.233 --> 00:02:02.800\nR³ makes the ability to improve\nanother model something we can measure.\n\n00:02:02.933 --> 00:02:07.600\nAnd the editor that earns the next turn\ngets to use that same skill on itself.\n", "zh": "WEBVTT\n\n00:00:00.800 --> 00:00:03.267\nR³，一个模型，三种角色。\n\n00:00:03.400 --> 00:00:07.700\n我们想提升模型改进下一代的能力。\n\n00:00:08.567 --> 00:00:12.100\n数学考试能告诉我们，\n一个模型自己能答对多少题。\n\n00:00:12.233 --> 00:00:15.200\n它能根据另一个模型的错题，\n\n00:00:15.233 --> 00:00:17.267\n改动对方的权重，\n让对方也多答对几题吗？\n\n00:00:18.133 --> 00:00:22.533\n在 R³ 中，当前模型先读\n自己过去修复失败的记录。\n\n00:00:22.667 --> 00:00:26.900\n它写代码，在自己的几份副本上\n分别改动指定范围内的权重。\n\n00:00:26.933 --> 00:00:29.333\n每份副本都是一个候选编辑者。\n\n00:00:30.200 --> 00:00:33.967\n以一个控制器为例，\n它常常没法把摆锤摆到直立位置。\n\n00:00:34.100 --> 00:00:36.800\n一位候选编辑者改了 12 个参数，\n\n00:00:36.833 --> 00:00:39.800\n救回了 100 个失败起点中的 97 个，\n\n00:00:39.833 --> 00:00:42.033\n还保住了原来所有的成功起点。\n\n00:00:42.900 --> 00:00:47.433\n我们根据 120 个控制器的\n平均修复得分挑选下一代。\n\n00:00:47.567 --> 00:00:50.000\n只有一个候选超过了上一代。\n\n00:00:50.033 --> 00:00:53.667\n它保留之前的修改，\n接手下一轮，继续改自己。\n\n00:00:54.533 --> 00:01:00.100\n我们从同一个 27B 模型出发，\n分别做了四组实验。\n\n00:01:00.233 --> 00:01:02.667\n只有得分更高的候选才能晋级。\n\n00:01:02.700 --> 00:01:05.867\n我们换条件复测，\n看这些提升能保留多少。\n\n00:01:06.733 --> 00:01:10.800\n在其中一组实验中，\n同一个模型分饰三角。\n\n00:01:10.933 --> 00:01:14.300\n更换随机种子、重新做编辑后，\n\n00:01:14.333 --> 00:01:18.567\n第三代的平均修复得分\n仍比原版高 8.3%。\n\n00:01:19.433 --> 00:01:22.600\n编程实验保留原来的权重修改，\n换一批题目来测。\n\n00:01:22.733 --> 00:01:27.767\n在新的 Python 编程题上，\n通过率提高了近 1 个百分点。\n\n00:01:27.800 --> 00:01:30.933\n大部分优势来自一组配对实验。\n\n00:01:31.800 --> 00:01:33.200\n回到开头的问题。\n\n00:01:33.233 --> 00:01:36.200\n数学专用模型自己答对的题更多。\n\n00:01:36.333 --> 00:01:40.900\n但控制任务选出的编辑者\n给小模型带来的增益最大，\n\n00:01:40.933 --> 00:01:43.233\n净增 44 次正确回答。\n\n00:01:44.100 --> 00:01:48.400\n最后，我们让原版模型\n和数学实验选出的第四代，\n\n00:01:48.433 --> 00:01:50.233\n分别修改同一份初始权重。\n\n00:01:50.367 --> 00:01:52.100\n每个模型只改一次。\n\n00:01:52.133 --> 00:01:57.367\n看两个数学题集的平均修复得分，\n第四代改出的编辑者表现更好。\n\n00:01:58.233 --> 00:02:02.800\nR³ 让我们可以直接衡量\n一个模型改进另一个模型的能力。\n\n00:02:02.933 --> 00:02:07.600\n赢得下一轮机会的编辑者，\n还能把同一项本领用回自己身上。\n"};
+const film = $('#cinema'), player = $('#player');
+let cc='en',fullscreen=false;
+const seconds=ts=>ts.split(':').reduce((t,n)=>60*t+Number(n),0);
+const tracks={};
+const cues=Object.fromEntries(Object.entries(captions).map(([lang,raw])=>[lang,raw.trim().split('\n\n').slice(1).map(c=>{
+ const [timing,...lines]=c.split('\n'), [start,end]=timing.split(' --> ').map(seconds);
+ return {start,end,text:lines.join(lang==='zh'?'':' ')};
+})]));
+function syncLine(){
+ const cue=cues[cc]?.find(c=>player.currentTime>=c.start && player.currentTime<c.end);
+ const txt=cue?.text||'';
+ if($('#film-text').textContent!==txt)$('#film-text').textContent=txt;
+}
+function changeCC(lang){
+ cc=lang;
+ $('#film-text').hidden=lang==='off';
+ for(const [l,track] of Object.entries(tracks))track.mode=fullscreen&&l===lang?'showing':'disabled';
+ all('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cc===lang)));
+ syncLine();
+}
+all('[data-cc]').forEach(b=>b.onclick=()=>changeCC(b.dataset.cc));
+function watchFilm(e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (!player.hasAttribute('src')) {
+    player.src=e.currentTarget.href;
+    if(window.VTTCue)for (const [lang,items] of Object.entries(cues)) {
+      const tr=player.addTextTrack('subtitles',lang==='zh'?'简体中文':'English',lang);
+      for(const c of items)tr.addCue(new VTTCue(c.start,c.end,c.text));
+      tracks[lang]=tr;
+    }
+  }
+  $('#film-close').setAttribute('aria-label',tt('Close film','关闭视频'));
+  film.showModal();
+  changeCC(language()?'zh':'en');
+  if (player.ended)player.currentTime=0;
+  player.play().catch(()=>{ /* Native playback controls remain available. */ });
+}
+for (const evt of ['timeupdate','seeked','play','pause'])player.addEventListener(evt,syncLine);
+player.addEventListener('loadedmetadata',()=>changeCC(cc));
+const full=state=>{fullscreen=state;changeCC(cc)};
+document.addEventListener('fullscreenchange',()=>full(document.fullscreenElement===player));
+player.addEventListener('webkitbeginfullscreen',()=>full(true));
+player.addEventListener('webkitendfullscreen',()=>full(false));
+player.textTracks.addEventListener('change',()=>{
+ const active=Array.from(player.textTracks).find(t=>t.mode==='showing');
+ if(!fullscreen&&active)changeCC(active.language);
+});
+$('[data-film]').onclick=watchFilm;
+$('#film-close').onclick=()=>film.close();
+film.onclose=()=>player.pause();
+film.addEventListener('click',e=>{if(e.target===film)film.close()});
