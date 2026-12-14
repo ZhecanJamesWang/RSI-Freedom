@@ -49,7 +49,7 @@
   <h1><span data-zh="一个模型，">One model,</span><br><em data-zh="三种角色。">three roles.</em></h1>
   <p data-zh="在 R³ 中，模型帮另一个模型改权重时，练的正是改进自己所需的本领。我们让更会改模型的版本接手下一轮，继续改进自己。">When a model edits another model’s weights, it practices the very skill it needs to improve itself. In R³, the better editor gets to write the next generation.</p>
   <div class="links"><a class="primary" href="#motivation"><span data-zh="了解方法">How it works</span><svg class="ico"><use href="#down"/></svg></a>
-  <a href="r3-film.mp4" class="textlink watch" data-film aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg><span data-zh="观看短片">Watch film</span><small>3:06</small></a></div>
+  <a href="r3-film.mp4" class="textlink watch" data-film aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg><span data-zh="观看短片">Watch film</span><small>3:10</small></a></div>
  </div>
  <figure class="heroart">
    <img src="surfaces.svg" width="680" height="548" alt="" fetchpriority="high">
@@ -62,14 +62,14 @@
 <section class="wrap block" id="motivation">
  <div class="eyebrow"><i>01</i><span data-zh="核心思路">Core idea</span></div>
  <div class="pair">
-  <h2 data-zh="母模型和子模型，<br>练的是<em>同一项本领。</em>">One skill connects <em>parent and child.</em></h2>
-  <p data-zh="单看任务得分，很难判断一个模型是否更会改进自己。R³ 让母模型和子模型都从失败记录出发，判断该改哪些权重。母模型改自己的副本，得到几个候选子模型。每个子模型再去改同一个任务模型的独立副本。">Success on a task alone tells us little about how well a model can improve itself. In R³, both agents look at failures and decide which weights to change. The parent edits copies of itself to create candidate children. Each child edits a fresh copy of the same solver.</p>
+  <h2 data-zh="权重编辑统一了<br><em>两层的优化方向。</em>">Parent and child share <em>one goal.</em></h2>
+  <p data-zh="母模型修改自己的几个副本，得到候选子模型。每个子模型再去改同一个任务模型的独立副本。母模型和子模型都要根据失败记录判断该改哪些权重。两次修改做得好不好，都看任务模型进步了多少。">The parent edits copies of itself to create candidate children. Each child edits a fresh copy of the same solver. Both look at failures and decide which weights to change. We judge both edits by how much the solver improves. That gives parent and child the same goal.</p>
  </div>
  <figure class="loopfig">
   <canvas width="1280" height="365" id="loop" role="img" aria-label="The parent edits a copy of itself. Each child edits a solver. Testing the solver determines which child becomes the next parent."></canvas>
   <figcaption>
-   <div><strong data-zh="一次任务评测，检验两次修改。">One test evaluates both edits.</strong>
-   <p data-zh="检查任务模型改正了哪些错误、保住了哪些能力，就能比较各个子模型的修复效果，也能看出母模型哪一次自我修改更有效。最好的子模型如果超过母模型，就接手下一轮，用刚刚验证过的权重编辑能力改进自己。">The solver’s gains and losses tell us which child made the best repair. That also tells us which of the parent’s self-edits worked best. If the best child beats its parent, it takes over and applies the same skill to itself.</p></div>
+   <div><strong data-zh="由此形成递归闭环。">This closes the recursive loop.</strong>
+   <p data-zh="如果最好的子模型在同一组任务上的平均修复得分超过母模型，它就成为下一轮的母模型。上一轮，它用权重编辑改进了任务模型。这一轮，它用同一项本领改进自己。">If the best child beats its parent on average, it becomes the next parent. The skill it just used to improve the solver is the very skill it now uses to improve itself.</p></div>
    <button class="inline" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg><span data-zh="重播循环">Replay loop</span></button>
   </figcaption>
  </figure>
