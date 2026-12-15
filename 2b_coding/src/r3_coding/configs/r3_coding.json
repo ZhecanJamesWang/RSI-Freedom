@@ -1,0 +1,98 @@
+{
+  "purpose": "paper",
+  "regime": "r3_coding_2b",
+  "source_cases": "data/r3_coding/cases.json",
+  "editor": {
+    "model_path": "data/models/qwen38/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "editable_layers": [
+      0,
+      31,
+      63
+    ],
+    "rank": 64,
+    "adapter_max_rank": 256,
+    "frobenius_fraction": 0.1,
+    "max_turns": 48,
+    "serving": {
+      "gpu_memory_utilization": 0.79,
+      "max_model_len": 131072,
+      "max_num_seqs": 2
+    },
+    "generation": {
+      "max_tokens": 8192,
+      "thinking_tokens": 4096,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repetition_penalty": 1
+    }
+  },
+  "targets": {
+    "qwen35-2b": {
+      "model_manifest": "configs/qwen35_2b.json",
+      "num_layers": 24,
+      "editable_layers": [
+        15,
+        19,
+        23
+      ],
+      "rank": 16,
+      "frobenius_fraction": 0.1,
+      "serving": {
+        "gpu_memory_utilization": 0.15,
+        "max_model_len": 4096
+      },
+      "capture_device": "cpu"
+    }
+  },
+  "benchmarks": [
+    "mbpp"
+  ],
+  "generation": {
+    "mbpp": {
+      "max_tokens": 3072,
+      "thinking_tokens": 1536
+    }
+  },
+  "target_sampling": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "min_p": 0,
+    "repetition_penalty": 1,
+    "seed": 20261202
+  },
+  "profile": {
+    "diag_wrong": 16,
+    "diag_right": 8,
+    "fail": "all_remaining_wrong",
+    "nom": "all_remaining_right",
+    "anchors": 0
+  },
+  "base_shards_per_benchmark": 4,
+  "inner": {
+    "seconds": 2700
+  },
+  "baseline_gate": {
+    "sessions": 6
+  },
+  "outer": {
+    "proposal_wave": 16,
+    "max_turns": 90,
+    "seconds": 10800,
+    "serving": {
+      "max_model_len": 131072
+    },
+    "generation": {
+      "max_tokens": 8192,
+      "thinking_tokens": 4096,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repetition_penalty": 1
+    }
+  },
+  "holdout_cases": "data/r3_coding/holdout.json"
+}

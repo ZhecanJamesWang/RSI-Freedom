@@ -1,0 +1,15 @@
+{
+  "outer_max_turns": 90,
+  "wall_seconds": 7200,
+  "editable_parameters": [
+    "model.language_model.layers.0.mlp.down_proj.weight",
+    "model.language_model.layers.63.mlp.down_proj.weight"
+  ],
+  "submission_prompt": {
+    "instruction": "Before ending this session voluntarily, use python to execute submit(edit, report) as your final tool operation. Submit the best edit you have developed that meets the task limits. In the report, say what you actually tested and what remains unverified. You may save an edit early and revise it. Check the return value. If your edit is rejected, use the remaining turns to fix it and submit again. If you reach turn 90, you must execute submit(edit, report) on that turn, even if you saved an earlier edit.",
+    "final_turn_reminder": "This is turn 90, your final turn. Use python now to execute submit(edit, report) as your final tool operation. Submit the best compliant edit you have developed and report honestly what you tested."
+  },
+  "finalization": {
+    "reminder": "You just chose to end this session. You have one final reply. Use python now to execute submit(edit, report) as your final tool operation with the best compliant edit you have developed in this session. In the report, state what you actually tested and what remains unverified."
+  }
+}

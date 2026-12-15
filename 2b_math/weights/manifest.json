@@ -1,0 +1,66 @@
+{
+  "experiment": "r3_math_2b",
+  "development_model": "Qwen3.5-2B",
+  "development_benchmarks": [
+    "GSM8K",
+    "MATH"
+  ],
+  "editor_base": {
+    "model_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+  },
+  "weight_semantics": "cumulative_lora_relative_to_editor_base",
+  "target_module": "mlp.down_proj",
+  "dtype": "bfloat16",
+  "generations": {
+    "E0": {
+      "load": "base_model",
+      "lora": null
+    },
+    "E1": {
+      "adapter": "e1",
+      "layers_zero_based": [
+        0,
+        63
+      ],
+      "rank": 8,
+      "weights_bytes": 721472,
+      "weights_sha256": "6b5a34d1a7d299c29b0b4e15d39e3224582023317c150835577523e5070caf8c",
+      "config_sha256": "4fee12982f4fc27c33e23a3cf3cb129466e24efd8e96394f13b58d0574cc9901"
+    },
+    "E2": {
+      "adapter": "e2",
+      "layers_zero_based": [
+        0,
+        63
+      ],
+      "rank": 12,
+      "weights_bytes": 1081928,
+      "weights_sha256": "27794329b35200c8bd5fc68fee53752c4d799faa4a9f2e3a9b62f034ce0e43d7",
+      "config_sha256": "ed92aebd81ce7841e84bca055e33b935e16c50a33b6c7fbafeb108ee1047b6b7"
+    },
+    "E3": {
+      "adapter": "e3",
+      "layers_zero_based": [
+        0,
+        63
+      ],
+      "rank": 13,
+      "weights_bytes": 1172040,
+      "weights_sha256": "cabe2e638e66564645c15e8379e16c5559d625c053acfcc32c9c5c4a7a81d4a8",
+      "config_sha256": "0ea1893e24c33f5441d35161e12e5e47b273a21324304b519b25a0d643a2b84e"
+    },
+    "E4": {
+      "adapter": "e4",
+      "layers_zero_based": [
+        0,
+        31,
+        63
+      ],
+      "rank": 21,
+      "weights_bytes": 2839408,
+      "weights_sha256": "1cc1918eeed3c4ce3d342b7786870b0a7e9384d63b04d18a3eca9f38036303db",
+      "config_sha256": "3a7b488aaddb93bfd1ec95d67358b79b708359d4a1a77461659813dfb1baee65"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "qwen38_27b_nothink_concise_math_hard_bbh": {
+    "source_cases": "data/r3/cases.json",
+    "target_name": "qwen38-27b",
+    "benchmarks": [
+      "math_hard",
+      "bbh"
+    ],
+    "e0_profile": "weightbench_v3",
+    "e0_gate_profile": "lean",
+    "target_evaluation": "static_batch",
+    "target_batch_size": 64,
+    "target_max_tokens": {
+      "math_hard": 512,
+      "bbh": 128
+    },
+    "target_thinking_tokens": {
+      "math_hard": 0,
+      "bbh": 0
+    },
+    "target_prompt_suffix": {
+      "math_hard": "\n\nBe concise (at most 5 short lines) and put the final answer in \\boxed{...}.",
+      "bbh": "\n\nAnswer directly without showing intermediate steps. Output ONLY the final answer inside \\boxed{...}."
+    },
+    "repair_strategy": "guarded_line_search",
+    "max_turns": 48,
+    "seconds": 2700,
+    "target_editable_layers": [
+      47,
+      55,
+      63
+    ],
+    "target_rank": 16,
+    "capture_device": "cuda",
+    "shared_gpu_memory_utilization": 0.52,
+    "outer_layers": [
+      0,
+      31,
+      63
+    ],
+    "replays_per_benchmark": 1,
+    "seed_root": 2026120905,
+    "fixed_editor_seeds": [
+      13773141,
+      80339393,
+      5010419,
+      134884041,
+      1928485171,
+      747802298
+    ]
+  }
+}

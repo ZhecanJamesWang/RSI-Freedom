@@ -1,0 +1,62 @@
+{
+  "experiment": "r3_coding_2b",
+  "development_model": "Qwen3.5-2B",
+  "development_benchmarks": [
+    "MBPP sanitized"
+  ],
+  "editor_base": {
+    "model_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+  },
+  "weight_semantics": "cumulative_lora_relative_to_editor_base",
+  "target_module": "mlp.down_proj",
+  "dtype": "bfloat16",
+  "generations": {
+    "E0": {
+      "load": "base_model",
+      "lora": null
+    },
+    "E1": {
+      "adapter": "e1",
+      "layers_zero_based": [
+        0
+      ],
+      "rank": 1,
+      "weights_bytes": 45344,
+      "weights_sha256": "62044dd131dadb7b2374c48b8c902eba4bbd327424a28d1a5326e2ff84193189",
+      "config_sha256": "d3a3a895bc9359a1e01cc460834ade01f06d694064e4f3c68b3c199f6b02260c"
+    },
+    "E2": {
+      "adapter": "e2",
+      "layers_zero_based": [
+        0
+      ],
+      "rank": 2,
+      "weights_bytes": 90400,
+      "weights_sha256": "71193752b6ba64b65a0dd4790076c2f8161b71c625473d126aa605cf3a47b5c6",
+      "config_sha256": "cb5000a2055acff3df6da37be01dde6547eda10c52e4a64e9403f8ee5cd6e1cc"
+    },
+    "E3": {
+      "adapter": "e3",
+      "layers_zero_based": [
+        0
+      ],
+      "rank": 3,
+      "weights_bytes": 135464,
+      "weights_sha256": "fb398f07e2563e05adbd182ecd946173bf807d83007f8d43f1b413f6117c3889",
+      "config_sha256": "32bbe08abecc22fbdc2dd2059b16c26a510e8e5bb51111f4d305435898f4fb55"
+    },
+    "E4": {
+      "adapter": "e4",
+      "layers_zero_based": [
+        0,
+        31,
+        63
+      ],
+      "rank": 4,
+      "weights_bytes": 541536,
+      "weights_sha256": "adcd8020edcab7e0440880b0a185a9578b4f4d538332f92cc9a48a8dcd32b559",
+      "config_sha256": "2883ea7ae1f93a64e2a7d1084f41e8af1793bb1844e68866d5e0bbeb2239a286"
+    }
+  }
+}

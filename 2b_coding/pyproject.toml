@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "r3-coding"
+version = "0.1.0"
+description = "Weight-space programming on MBPP with held-out MBPP evaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "safetensors>=0.8.0",
+  "scipy>=1.12",
+  "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+model = ["torch>=2.7", "transformers>=5", "vllm==0.19.1; sys_platform == 'linux'"]
+
+[project.scripts]
+r3-coding = "r3_coding.experiment:main"
+r3-coding-data = "r3_coding.evaluation.cases:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["r3_coding*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+r3_coding = ["configs/*.json", "benchmarks/*.json"]

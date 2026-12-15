@@ -1,0 +1,8 @@
+{
+  "reasoning_config": {
+    "reasoning_start_str": "<think>",
+    "reasoning_end_str": "</think>"
+  },
+  "gpu_memory_utilization": 0.92,
+  "max_model_len": 262144
+}

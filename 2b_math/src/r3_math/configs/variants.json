@@ -1,0 +1,28 @@
+{
+  "static_batch_64_3072_2b_lean": {
+    "e0_profile": "weightbench_v3",
+    "e0_gate_profile": "lean",
+    "target_evaluation": "static_batch",
+    "target_batch_size": 64,
+    "target_max_tokens": {
+      "gsm8k": 3072,
+      "math": 3072
+    },
+    "repair_strategy": "guarded_line_search",
+    "max_turns": 48,
+    "seconds": 2700,
+    "editable_layers": [
+      15,
+      19,
+      23
+    ],
+    "fixed_editor_seeds": [
+      13773141,
+      80339393,
+      5010419,
+      134884041,
+      1928485171,
+      747802298
+    ]
+  }
+}

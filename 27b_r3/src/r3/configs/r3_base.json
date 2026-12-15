@@ -1,0 +1,126 @@
+{
+  "purpose": "paper",
+  "regime": "r3_homomorphic_27b",
+  "source_cases": "data/r3/cases.json",
+  "editor": {
+    "model": "Qwen/Qwen3.8-27B",
+    "model_path": "data/models/qwen38/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "editable_layers": [
+      0,
+      31,
+      63
+    ],
+    "rank": 64,
+    "adapter_max_rank": 256,
+    "frobenius_fraction": 0.1,
+    "max_turns": 48,
+    "repair_strategy": "guarded_line_search",
+    "serving": {
+      "gpu_memory_utilization": 0.52,
+      "max_model_len": 131072,
+      "max_loras": 2,
+      "max_cpu_loras": 18
+    },
+    "generation": {
+      "max_tokens": 8192,
+      "thinking_tokens": 4096,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repetition_penalty": 1
+    }
+  },
+  "targets": {
+    "qwen38-27b": {
+      "model_manifest": "configs/qwen38_27b.json",
+      "num_layers": 64,
+      "editable_layers": [
+        47,
+        55,
+        63
+      ],
+      "rank": 16,
+      "frobenius_fraction": 0.1,
+      "capture_device": "cuda",
+      "serving": {
+        "gpu_memory_utilization": 0.52,
+        "max_model_len": 131072,
+        "max_loras": 2,
+        "max_cpu_loras": 18
+      }
+    }
+  },
+  "benchmarks": [
+    "math_hard",
+    "bbh"
+  ],
+  "generation": {
+    "math_hard": {
+      "max_tokens": 512,
+      "thinking_tokens": 0
+    },
+    "bbh": {
+      "max_tokens": 512,
+      "thinking_tokens": 0
+    },
+    "anchors": {
+      "max_tokens": 512,
+      "thinking_tokens": 0
+    }
+  },
+  "target_sampling": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "min_p": 0,
+    "repetition_penalty": 1,
+    "seed": 20261209
+  },
+  "profile": {
+    "diag_wrong": 16,
+    "diag_right": 8,
+    "fail": 100,
+    "nom": 80,
+    "anchors": 20
+  },
+  "anchors_per_category": 10,
+  "base_shards_per_benchmark": 4,
+  "evaluation_concurrency": 24,
+  "inner": {
+    "seconds": 2700
+  },
+  "baseline_gate": {
+    "sessions": 12
+  },
+  "outer": {
+    "proposal_wave": 16,
+    "required_children": 3,
+    "target_generation": 4,
+    "max_waves": 24,
+    "max_attempts_per_generation": 6,
+    "max_turns": 90,
+    "seconds": 10800,
+    "serving": {
+      "gpu_memory_utilization": 0.85,
+      "max_model_len": 200000,
+      "max_loras": 1,
+      "max_cpu_loras": 2
+    },
+    "generation": {
+      "max_tokens": 8192,
+      "thinking_tokens": 4096,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repetition_penalty": 1
+    }
+  },
+  "transfer": {
+    "thinking_max_tokens": 4096,
+    "thinking_tokens": 2048,
+    "nothink_max_tokens": 512,
+    "nothink_tokens": 0
+  }
+}

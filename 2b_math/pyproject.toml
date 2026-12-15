@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "r3-math"
+version = "0.1.0"
+description = "Weight-space programming on GSM8K and MATH"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "safetensors>=0.8.0",
+  "scipy>=1.12",
+  "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+model = ["torch>=2.7", "transformers>=5", "vllm==0.19.1; sys_platform == 'linux'"]
+data = ["pyarrow>=16"]
+
+[project.scripts]
+r3-math = "r3_math.experiment:main"
+r3-math-data = "r3_math.evaluation.cases:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["r3_math*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+r3_math = ["configs/*.json"]
