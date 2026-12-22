@@ -25,33 +25,56 @@ function proposal(){
  label(193,141,'+',ink,30)+matrix(222,62,36,144,2,8,blue)+matrix(270,62,144,36,8,2,blue)+label(239,236,'B',blue,22)+label(342,128,'A',blue,22)+
  label(340,172,tt('rank ≤ 64','秩 ≤ 64'),sub,17)+
  line('M388 140H460V42H477M460 91H477M460 140H477M460 189H477M460 140V238H477',blue,1.5)+
- seq(5,i=>box(477,23+49*i,'C'+(i+1),blue,'#f7fbff')),tt('Five updates to separate copies of the parent.','五次修改分别作用于上一代的五份副本。'));
+ seq(5,i=>box(477,23+49*i,'C'+(i+1),i?blue:pink,i?'#f7fbff':'#fcebf5')),tt('Five updates to separate copies of the parent.','五次修改分别作用于上一代的五份副本。'));
 }
 function repair(){
- let art=label(175,23,tt('Failing starts recovered','挽救的失败起点'),sub,16)+label(445,23,tt('Successful starts kept','保留的成功起点'),sub,16);
- [60,59,97,100].forEach((v,i)=>{
-   const x=89+i%2*266,y=76+Math.floor(i/2)*115,c=i<2?purple:teal;
-   if(!(i%2))art+=label(31,y+6,i===0?'G₂':'G₃',c,23,600);
-   art+=seq(100,j=>dot(x+(j%20)*9.25,y+((j/20|0)-2)*10.2,3.38,j<v?c:'#ced8e7'));
-   art+=label(x+88,y+55,v+' / 100',c,19,600);
+ const scores=[.2392,.9373],n=120;
+ let art=label(151,23,tt('Recovered','救回失败起点'),sub,21,600)+label(330,23,tt('Preserved','保住成功起点'),sub,21,600)+label(500,23,tt('Repair score','单项修复分'),sub,21,600);
+ art+=line('M10 120H570M10 213H570','#d3dceb',1.3);
+ [[60,59],[97,100]].forEach((counts,i)=>{
+   const y=57+i*93,c=i?pink:purple;
+   art+=label(31,y+17,i?'C1':'G₂',c,26,700);
+   counts.forEach((v,k)=>{
+     const x=151+179*k;
+     art+=seq(100,j=>dot(x+(j%20-9.5)*7.9,y+(Math.floor(j/20)-2)*8.6,3.15,j<v?c:'#d3ddeb'));
+     art+=label(x,y+49,v+' / 100',c,22,600);
+   });
+   art+=label(500,y+19,scores[i].toFixed(4),c,32,700);
  });
- return diagram(art,tt('G2 recovered 60 failed starts and kept 59 successes. G3 recovered 97 and kept 100.','G2 救回 60 个起点、保住 59 个，G3 救回 97 个、保住 100 个。'));
+ // Each controller has weight 1/120 in the full-round mean.
+ art+=label(49,255,'(',ink,27)+label(109,255,scores[1].toFixed(4),pink,27,700)+label(177,255,'−',ink,27)+label(247,255,scores[0].toFixed(4),purple,27,700)+label(350,255,') / 120 ≈',ink,27)+label(486,256,'+'+((scores[1]-scores[0])/n).toFixed(4),pink,32,700);
+ return diagram(art,tt('G₂ recovered 60 failures and kept 59 successes, scoring 0.2392. C1 recovered 97 and kept 100, scoring 0.9373. This repair contributed +0.0058 to the mean score gap.','G₂ 救回 60 次失败、保住 59 次成功，得 0.2392 分。C1 救回 97 次失败、保住 100 次成功，得 0.9373 分。这一例为 C1 的平均分差贡献了 +0.0058。'));
 }
 function select(){
- const scores=[.3482,.3360,.3234,.3192,.1253],pos=n=>68+390*(n-.10)/.26;
- let art=line(`M${pos(.3434)} 32V260`,purple,1.5,'stroke-dasharray="4 4"')+label(pos(.3434),22,tt('Parent','上一代')+' 0.3434',purple,16);
- scores.forEach((score,i)=>{
-   let y=i*45+56,c=i===0?teal:sub;
-   art+=label(28,y+6,'C'+(i+1),c,18,600)+line('M68 '+y+'H456','#d3dceb')+line('M68 '+y+'H'+pos(score),i===0?teal:'#aabcd8',i===0?4:2.5)+dot(pos(score),y,6,c,'stroke="#f0f4fb" stroke-width="2"')+label(513,y+6,score.toFixed(4),c,19,i?500:700);
+ // Recompute the means with the same edits. Both columns use the same y scale.
+ const parent=[.34425693,.34338110],candidate=[.34321911,.34816993];
+ const xs=[160,420],y=v=>95+160*(candidate[1]-v)/(candidate[1]-candidate[0]);
+ let art=label(160,24,tt('Other 119','其余 119 项'),ink,23,600)+label(420,24,tt('All 120','全部 120 项'),ink,23,600);
+ art+=label(290,62,'C1 − G₂',sub,19,600);
+ xs.forEach((x,i)=>{
+   const gap=candidate[i]-parent[i];
+   art+=label(x,68,(gap>0?'+':'−')+Math.abs(gap).toFixed(4),gap>0?pink:purple,35,700);
+   art+=line('M'+x+' 91V259','#d3dceb',1.5,'stroke-dasharray="4 5"');
  });
- return diagram(art,tt('C1 scored 0.3482 and beat the parent at 0.3434.','C1 得分 0.3482，超过上一代的 0.3434。'));
+ [parent,candidate].forEach((values,i)=>{
+   const c=i?pink:purple,name=i?'C1':'G₂',d='M160 '+y(values[0])+'L420 '+y(values[1]);
+   if(i)art+=line(d,'white',10);
+   art+=line(d,c,4.5);
+   xs.forEach((x,j)=>{
+     const cy=y(values[j]);
+     art+=dot(x,cy,7.5,i?c:'white','stroke="'+c+'" stroke-width="3"');
+     art+=label(x+(j?20:-20),cy+8,name,c,24,700,j?'start':'end');
+     if(j)art+=label(571,cy+8,values[j].toFixed(4),c,23,600,'end');
+   });
+ });
+ return diagram(art,tt('Mean repair scores. C1 trailed G₂ by 0.0010 on the other 119 controllers. With all 120, C1 scored 0.3482 versus 0.3434 for G₂, a lead of 0.0048.','按平均修复分比较，C1 在其余 119 项上落后 G₂ 0.0010 分。算上摆锤这一例，C1 得 0.3482 分，G₂ 得 0.3434 分，C1 领先 0.0048 分。'));
 }
 function story(step,focus=false){
  currentStep=step;
  const pages=[
-  [proposal,tt('Five copies, five edits','五份副本，五种改法'),tt('The second-generation model, G₂, reviewed its own failed repairs. It wrote Python to change selected weights in five copies of itself. Each copy became a candidate editor. The winning edit added the product B × A to the MLP output matrix W in block 63.','第二代模型 G₂ 翻看自己修复失败的记录，写 Python 代码修改五份自身副本的 MLP 权重，得到五个候选编辑者。最终胜出的方案把两个小矩阵的乘积加到了第 63 块 MLP 的输出矩阵上。'),tt('See one repair','看一次修复')],
-  [repair,tt('One pendulum, 200 starts','同一个摆锤，200 个起点'),tt('Each editor received a fresh copy of the same faulty controller. The winning candidate changed just 12 parameters. It got the pendulum upright from 97 of 100 previously failing starts and kept all 100 previous successes. Each dot represents one start.','每个编辑者都拿到相同的原始控制器。胜出的候选只改了 12 个参数，让摆锤从原本失败的 100 个起点中成功了 97 次，并保住了原本成功的全部 100 次。图中每个点代表一个起点。'),tt('Compare all candidates','比较所有候选')],
-  [select,tt('The winner writes the next edit','让胜者来写下一轮修改'),tt('The decision came down to mean repair score across 120 controllers. Only C1 beat G₂. It became G₃ and kept the accumulated changes to its own weights. In the next round, G₃ proposes the edits and the controllers start fresh.','最终按 120 个控制器的平均修复得分选拔。只有 C1 超过了 G₂，它保留历代的权重修改，成为 G₃。下一轮由 G₃ 提出新改法，控制器仍从原始权重开始。'),tt('Back to the first step','回到第一步')]
+  [proposal,tt('Five copies, five edits','五份副本，五种改法'),tt('G₂ reviewed four failed repairs and edited five copies of itself. For candidate C1, it changed just one matrix in block 63, adding the product B × A to the MLP output weights W. Those records did not include this pendulum.','G₂ 回看了四次修复失败的记录，给自己的五份副本各写了一种改法。生成 C1 时，它只改了第 63 块的一个矩阵，把 B × A 加到 MLP 输出权重 W 上。接下来这个摆锤案例没有出现在那四份记录中。'),tt('Follow C1','看 C1 怎么修')],
+  [repair,tt('One pendulum, 200 starts','同一个摆锤，200 个起点'),tt('Each dot is a starting state. C1 changed 12 controller parameters and recovered 37 more failures than G₂. G₂ lost 41 previous successes, which cut its score sharply. C1 kept all 100. Dividing the score gap by 120 gives this repair’s contribution to the final margin.','每个点代表一个起点。C1 改了控制器的 12 个参数，比 G₂ 多救回 37 次失败。原本能成功的 100 个起点中，G₂ 丢了 41 个，因此被大幅扣分，C1 全部保住。120 个控制器权重相同，这一例的分差除以 120，就是它对平均分差的贡献。'),tt('See how the ranking changes','看这一例如何改变排名')],
+  [select,tt('One repair flips the ranking','这一次修复改变了排名'),tt('We kept every edit fixed and compared mean repair scores. On the other 119 controllers, G₂ beat all five candidates. C1 trailed by 0.0010. With the pendulum included, C1 won by 0.0048 and became G₃. It carried its weights into the next round to write new edits.','保持所有修改不变，重新计算平均修复分。只看其余 119 项，G₂ 排在五个候选之前，C1 落后 0.0010 分。算上这次摆锤修复，C1 反超 0.0048 分，成为 G₃。G₃ 带着修改后的权重，继续为下一轮提出新改法。'),tt('Back to the first step','回到第一步')]
  ];
  const [graphic,title,text,cta]=pages[step];
  all('[data-step]').forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
@@ -59,24 +82,17 @@ function story(step,focus=false){
  $('.next').onclick=()=>{story((step+1)%3,true);if(innerWidth<801) $('.steps').scrollIntoView({block:'start'});};
  if(focus)$('.next').focus({preventScroll:true});
 }
+
 // Each series begins at the same unmodified 27B checkpoint. Scores from Fig. 3 and Tables 1, A1, A3.
 const runs=[
- {scores:[.0628,.0788,.0836,.0984],fresh:[.0633,.0591,.0615,.0686],ticks:[.05,.06,.07,.08,.09,.10],source:'1',
-  name:['One 27B model in all three roles','同一 27B 模型分饰三角'],task:'MATH-Hard + BBH',note:[
-  'Three promotions raised the selection score by 56.8%. With fresh sampling seeds on the same problems, the third generation scored 0.0686 against 0.0633 for the original editor, an 8.3% gain over 16 paired sessions.',
-  '三次晋级后，用来筛选的修复得分提升了 56.8%。相同题目换一批随机种子再测，第三代在 16 组配对评测中平均得分为 0.0686，原版为 0.0633，相对提升 8.3%。']},
- {scores:[.2877,.3258,.3434,.3482,.3699],ticks:[.26,.29,.32,.35,.38],source:'A1',
-  name:['Repairing small controllers','修复小型控制器'],task:'MountainCar · Pendulum · CartPole',note:[
-  'Mean repair score rose 28.6% across 120 controllers. On Acrobot, a new environment, the fourth generation won six of nine paired trials across three controllers. It submitted six valid patches to the original editor’s one.',
-  '在 120 个控制器上，平均修复得分提高了 28.6%。换到新环境 Acrobot，第四代在三个控制器的九组对照中赢了六组。第四代交出了六份有效修改，原版只交出了一份。']},
- {scores:[.1652,.1763,.1775,.1833,.1978],fresh:[.1743,null,null,null,.1781],ticks:[.16,.17,.18,.19,.20],source:'A3',
-  name:['Editing a 2B math solver','修改 2B 数学模型'],task:'GSM8K + MATH',note:[
-  'The fourth generation gained 19.7% on the selection panel. With new sampling seeds, the lead narrowed to 0.0038 on the same problems. The new editor won 14 of the 24 paired sessions.',
-  '第四代在用于筛选的题目上，修复得分提高了 19.7%。保持题目不变，换随机种子重做编辑后，它的平均优势收窄到 0.0038，在 24 组配对评测中赢了 14 组。']},
- {scores:[.0554,.1093,.1196,.1486,.1536],ticks:[.04,.07,.10,.13,.16],source:'A3, A4',
-  name:['Editing a 2B code generator','修改 2B 代码生成模型'],task:'MBPP · Python',note:[
-  'The fourth generation submitted five valid edits in six sessions, up from two. On 257 test problems, the saved edits raised pass rate from 57.00% to 57.91% versus the original editor. One seed pair accounted for 13 of the 14 extra passes.',
-  '六次尝试中，有效修改从两份增加到五份。把保存的修改用在 257 道测试题上，原版编辑者对应的通过率为 57.00%，第四代为 57.91%。净增的 14 次通过中，有 13 次来自同一对随机种子。']}
+ {scores:[.0628,.0788,.0836,.0984],fresh:[.0633,.0591,.0615,.0686],ticks:[.05,.06,.07,.08,.09,.10],source:'1',letter:'d',
+  name:['One 27B model in all three roles','同一 27B 模型分饰三角'],task:'MATH-Hard + BBH',note:["Selection scores rose 56.8%. On the same problems with new seeds, the first two generations trailed the original. The third led by 8.3% across 16 paired sessions. Its own accuracy with thinking enabled changed by at most 0.5 percentage points.", "选拔得分提高了 56.8%。同一批题换随机种子后，前两代得分低于原版，第三代在 16 组配对复测中平均领先 8.3%。开启思考模式让模型自己做题，准确率变化不超过 0.5 个百分点。"]},
+ {scores:[.2877,.3258,.3434,.3482,.3699],ticks:[.26,.29,.32,.35,.38],source:'A1',letter:'a',
+  name:['Repairing small controllers','修复小型控制器'],task:'MountainCar · Pendulum · CartPole',note:["Mean repair score rose 28.6% across 120 controllers. In Acrobot, an unseen environment, the fourth generation won six of nine paired trials on three controllers. It submitted six valid patches to the original editor’s one.", "120 个控制器上的平均修复得分提高了 28.6%。换到未参与选拔的 Acrobot 环境，第四代在三个控制器的九组对照中赢了六组。第四代提交了六份有效修改，原版只提交了一份。"]},
+ {scores:[.1652,.1763,.1775,.1833,.1978],fresh:[.1743,null,null,null,.1781],ticks:[.16,.17,.18,.19,.20],source:'A3',letter:'c',
+  name:['Editing a 2B math solver','修改 2B 数学模型'],task:'GSM8K + MATH',note:["The fourth generation led by 19.7% on the selection panel. Repeating the edits with new seeds on the same problems narrowed the gap to 0.0038. The fourth generation won 14 of 24 paired sessions.", "第四代在选拔时的修复得分提高了 19.7%。同一批题换种子重新编辑后，平均分的差距缩小到 0.0038。第四代在 24 组配对复测中赢了 14 组。"]},
+ {scores:[.0554,.1093,.1196,.1486,.1536],ticks:[.04,.07,.10,.13,.16],source:'A3, A4',letter:'b',
+  name:['Editing a 2B code generator','修改 2B 代码生成模型'],task:'MBPP · Python',note:["Valid edits rose from two to five in six attempts. On 257 test problems, saved edits raised the pass rate from 57.00% to 57.91% relative to the original editor. Of six seed pairs, three improved, one tied and two declined. One pair accounted for 13 of the 14 extra passes.", "六次尝试中，有效修改从两份增加到五份。用保存的修改测试 257 道新题，原版编辑者对应的通过率为 57.00%，第四代为 57.91%。六组对照中三胜一平两负，净增的 14 次通过中有 13 次来自同一组。"]}
 ];
 function chart(run){
  const {ticks,scores,fresh}=run,small=innerWidth<600,w=small?400:640,h=small?288:328, left=small?63:83,right=w-(small?31:48),top=36,btm=h-51;
@@ -105,9 +121,10 @@ function experiment(n){
   <h3>${title}</h3><small>${r.task}</small>
   <div class="metric">${r.scores[0].toFixed(4)} <span>→</span> ${r.scores.at(-1).toFixed(4)}</div>
   <span class="trace">${tt('Mean repair score · Selection','平均修复得分 · 筛选时')}</span>
-  <p>${tt(...r.note)}</p></div>
+  <p>${tt(...r.note)}</p>
+  <a class="inline runlink" href="https://github.com/ZhecanJamesWang/RSI-Freedom/tree/main/${['27b_r3','mlp_control','2b_math','2b_coding'][n]}" target="_blank" rel="noopener">${tt('Explore the experiment','查看实验代码与记录')}${icon('out')}</a></div>
   <figure class="plot"><div class="legend"><span><i></i>${sel}</span>${r.fresh?'<span><i class="retest"></i>'+test+'</span>':''}</div>
-  <div class="svgplot">${chart(r)}</div><figcaption>${tt('Figure 3 · Table ','图 3 · 表 ')+r.source} · ${tt('G0 is the original editor. Each step marks a promotion.','G0 是原始编辑者，横轴每前进一步代表晋级一次。')}</figcaption></figure>
+  <div class="svgplot">${chart(r)}</div><figcaption>${tt('Figure 3','图 3')+r.letter+tt(' · Table ',' · 表 ')+r.source} · ${tt('G0 is the original editor. Each step marks a promotion.','G0 是原始编辑者，横轴每前进一步代表晋级一次。')}</figcaption></figure>
   </div>`;
  const rows=r.scores.map((v,i)=>`<tr><th>G${i}</th><td>${v.toFixed(4)}</td>${r.fresh?'<td>'+(r.fresh[i]?.toFixed(4)??'—')+'</td>':''}</tr>`).join('');
  $('#datatable').innerHTML=`<table><thead><tr><th>${tt('Generation','代次')}</th><th>${sel}</th>${r.fresh?'<th>'+test+'</th>':''}</tr></thead><tbody>${rows}</tbody></table>
@@ -120,21 +137,28 @@ const dlg=$('#reader');
 function openDialog(figure=false){
  dlg.classList.toggle('fullfig',figure);
  $('#dialogtitle').textContent=figure?tt('Figure 2 · From G₂ to G₃','图 2 · 从第二代到第三代'):tt('Abstract','论文摘要');
- $('#dialogbody').innerHTML=figure?`<img src="method.png" alt="${tt('The parent proposes five edits. C1 repairs a pendulum controller and wins on the 120-controller panel.','上一代提出五个修改。C1 修复摆锤控制器，并在 120 个控制器的评测中获胜。')}">`:`<h2>${$('.paper h2').innerHTML}</h2>`+tt(...abstract).map(x=>'<p>'+x+'</p>').join('');
+ $('#dialogbody').innerHTML=figure?`<img src="method.png?v=20261222" alt="${tt('The parent proposes five edits. C1 repairs a pendulum controller and wins on the 120-controller panel.','上一代提出五个修改。C1 修复摆锤控制器，并在 120 个控制器的评测中获胜。')}">`:`<h2>${$('.paper h2').innerHTML}</h2>`+tt(...abstract).map(x=>'<p>'+x+'</p>').join('');
  dlg.showModal();
  dlg.scrollTop=0;
 }
-const abstract=[[
- "What happens when the same model plays three nested roles: solve the task, improve the solver, and improve the improver? We call this design R³, a framework for recursive self-improvement that makes the ability to improve models an explicit target of evolution. The model writes candidate updates to its own weights. Each candidate then edits a task model, and the improvement it delivers determines whether it writes the next update.",
- "We study R³ with Qwen3.8-27B editing control-policy MLPs, a 2B language model for mathematics and code generation, and a copy of its own 27B weights that lets one model play all three roles. Mean repair scores on the selection panels rise by 28.6% for control policies, 19.7% for the 2B math model over four generations, and 56.8% over three generations for equal-scale 27B self-repair on MATH-Hard and BBH—where independent fresh-seed confirmation yields an 8.3% gain across both benchmarks while leaving the evolved editor's own thinking-mode task accuracy intact.",
- "The control-evolved editor transfers to an unseen control environment and, more surprisingly, to mathematics: its edit raises a 9B model's accuracy by 2.24 percentage points on 490 held-out DAPO-Math problems, compared with 0.82 points for a math specialist that solves more problems itself.",
- "In a one-step test, we give the math-evolved editor and its ancestor identical copies of the original 27B weights to edit. The evolved editor produces a successor with a higher mean repair score on the math development panel (0.1824 vs. 0.1763). These results suggest a potential route toward <em>RSI freedom</em>: any task that reliably measures improvement could supply the selection signal for evolving the model that makes the next improvement."
-],[
- '如果让同一个模型分饰三角，既解题，又改进解题者，还要改进那个负责修改模型的自己，会发生什么？我们提出 R³，把改进模型的能力本身设为演化目标。模型提出几种修改自身权重的方案。每个候选版本再去修改一个任务模型，谁带来的提升更大，谁就更有机会接手下一轮。', 
- '我们让 Qwen3.8-27B 修改小型控制器、做数学和代码生成的 2B 语言模型，以及一份与它自己相同的 27B 权重。在用于筛选的评测中，控制和 2B 数学实验经过四代分别提升了 28.6% 和 19.7%。同一 27B 模型承担全部角色时，三代后在 MATH-Hard 与 BBH 上的平均修复得分提高了 56.8%。换随机种子复测，增幅为 8.3%，而它自己开启思考模式答题的准确率在两个题集上都变化不超过 0.5 个百分点。', 
- '控制任务上演化的编辑者还能修复新环境中的控制器。在 490 道 DAPO-Math 留出题上，它让 9B 模型的准确率提高 2.24 个百分点。相比之下，直接答题更准的数学专用模型只带来了 0.82 个百分点的提升。', 
- '我们还让第四代数学编辑者和原始模型分别修改同一份初始 27B 权重。它们各自造出的新编辑者，在 2B 数学开发集上的平均修复得分分别为 0.1824 和 0.1763。只要任务有可靠的评价标准，就有机会用它来研究模型怎样改进下一代。'
-]];
+const abstract=[
+ [
+  "The Darwin Gödel Machine lets agents rewrite their own code. HyperAgents lets them rewrite how they improve themselves. Weight-space programming lets language models rewrite neural network weights. ",
+  "Can a model rewrite its own weights to become better at rewriting weights? We introduce R³, a framework for recursive self-improvement (RSI) in which one model plays three nested roles — it solves a task, improves the solver, and improves the improver. R³ turns weight-space programming on itself, making the ability to improve models an explicit target of evolution. The editor that best repairs the solver rewrites its own weights to produce the next generation. ",
+  "We instantiate all three roles with Qwen3.8-27B. Over three generations, mean repair scores on MATH-Hard and BBH rise by 56.8% on the selection panel and by 8.3% with fresh sampling seeds, while the editor's own thinking-mode accuracy changes by at most 0.5 percentage points. ",
+  "An editor evolved solely on small control networks transfers to an unseen control environment and, more surprisingly, to mathematics. Its edit raises a 9B solver's accuracy on 490 held-out math problems by 2.24 percentage points, compared with 0.82 for a math specialist that scores higher when solving them directly. ",
+  "Given identical 27B weights to edit, a math-evolved model also produces a better editor than its ancestor does in a one-step test on the math development panel. ",
+  "These results point toward RSI freedom — the possibility of turning any reliably scored task into an environment for recursive self-improvement. The task defines what counts as progress. The model evolves the ability to keep making it."
+ ],
+ [
+  "Darwin Gödel Machine 让智能体改写自身的代码。HyperAgents 让智能体改写自己改进的方法。权重空间编程让语言模型改写神经网络的权重。",
+  "模型能否通过改写自己的权重，变得更擅长改写权重？我们提出了递归自我改进框架 R³。一个模型分饰三角，完成任务，改进做任务的模型，再改进负责改模型的自己。R³ 把权重空间编程用到编辑者自身，让改进模型的能力本身成为演化目标。在修复任务模型时表现最好的编辑者将改写自己的权重，产生下一代。",
+  "我们用 Qwen3.8-27B 承担全部三种角色。三代之后，MATH-Hard 和 BBH 上的平均修复得分在选拔时提高 56.8%，换随机种子复测时提高 8.3%。与此同时，编辑者本身在思考模式下的答题准确率变化不超过 0.5 个百分点。",
+  "一个只在小型控制网络上演化的编辑者，能把编辑能力迁移到新控制环境，还能迁移到数学任务。在 490 道留出的数学题上，它使一个 9B 解题模型的准确率提高了 2.24 个百分点。自己做题更准的数学专家带来的提升为 0.82 个百分点。",
+  "在数学开发集上的单步对照中，我们让数学任务演化出的模型和它的祖先各自修改一份相同的 27B 权重。前者改出的编辑者表现更好。",
+  "这些结果指向一种可能的 RSI 自由。任何能够可靠评分的任务，都有机会成为递归自我改进的环境。任务给出进步的尺度，模型逐步学会如何让下一次进步发生。"
+ ]
+];
 function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open))}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
 document.addEventListener('click',ev=>{if(!ev.target.closest('#menu'))menu(false)});
@@ -177,9 +201,9 @@ function highlight(){
 addEventListener('scroll',highlight,{passive:true});highlight();
 
 // The film loads only on request. Inline captions keep English subtitles available offline.
-const captions = {"en": "WEBVTT\n\n00:00:00.833 --> 00:00:03.300\nR³. One model, three roles.\n\n00:00:04.833 --> 00:00:09.533\nSome approaches to recursive self-improvement\nfocus on solving more problems.\n\n00:00:09.567 --> 00:00:12.600\nOthers improve how the system\nsearches for updates.\n\n00:00:12.733 --> 00:00:15.000\nTake a model that gets better at math.\n\n00:00:15.033 --> 00:00:17.767\nDoes it also get better\nat changing its own weights?\n\n00:00:18.000 --> 00:00:20.800\nThat gap is the Task–Meta Alignment Problem.\n\n00:00:21.667 --> 00:00:24.467\nR³ makes the ability to improve a model\n\n00:00:24.500 --> 00:00:27.400\nsomething we can measure\nand optimize directly.\n\n00:00:27.533 --> 00:00:30.567\nGive two editors identical copies of a solver.\n\n00:00:30.600 --> 00:00:32.567\nEach editor changes the weights.\n\n00:00:32.800 --> 00:00:36.867\nOn the same tests, we count how many\nfailures each edit fixes,\n\n00:00:36.900 --> 00:00:39.433\nand how many earlier successes it preserves.\n\n00:00:40.300 --> 00:00:42.800\nWe align the two levels\nthrough weight editing.\n\n00:00:42.833 --> 00:00:46.933\nThe parent edits a copy of its own weights\nto create a child editor.\n\n00:00:47.067 --> 00:00:49.167\nThe child edits the solver’s weights.\n\n00:00:49.200 --> 00:00:53.433\nThe solver’s repair score gives the parent\nand the child a common goal.\n\n00:00:53.667 --> 00:00:57.167\nIf the best child beats the parent,\nit becomes the next parent.\n\n00:00:57.200 --> 00:01:00.367\nNow it uses that skill\nto write its own next update.\n\n00:01:00.400 --> 00:01:02.367\nThat closes the recursive loop.\n\n00:01:03.233 --> 00:01:05.733\nHere’s one round from our control experiment.\n\n00:01:05.767 --> 00:01:09.300\nThe parent reviews records\nof its own failed repairs.\n\n00:01:09.433 --> 00:01:13.500\nIt writes code to change selected weights\nin five copies of itself.\n\n00:01:13.533 --> 00:01:16.100\nEach copy gets a turn as the editor.\n\n00:01:16.967 --> 00:01:20.700\nTake one controller that struggles\nto swing a pendulum upright.\n\n00:01:20.833 --> 00:01:22.900\nBy changing just 12 parameters,\n\n00:01:22.933 --> 00:01:26.833\none editor rescued 97 of 100 failed starts.\n\n00:01:27.067 --> 00:01:29.733\nIt kept all 100 previous successes.\n\n00:01:29.767 --> 00:01:33.200\nTracking both numbers shows\nwhether the fix comes at a cost.\n\n00:01:34.067 --> 00:01:36.800\nOne controller tells only part of the story.\n\n00:01:36.833 --> 00:01:40.633\nSo we compared the editors\nacross 120 controllers.\n\n00:01:40.767 --> 00:01:42.567\nOnly one beat its parent.\n\n00:01:42.600 --> 00:01:44.467\nThat editor earned the next turn,\n\n00:01:44.500 --> 00:01:47.333\nand used the same skill\nto change its own weights.\n\n00:01:48.200 --> 00:01:51.100\nWe ran four searches\nfrom the same starting model.\n\n00:01:51.133 --> 00:01:54.967\nEach new editor had to beat its parent\non the same set of tasks.\n\n00:01:55.100 --> 00:01:57.433\nRising scores follow from that rule.\n\n00:01:57.467 --> 00:02:01.267\nThe real test is what carries over\nwhen we change the conditions.\n\n00:02:02.133 --> 00:02:05.067\nHere, copies of one model\nplayed all three roles.\n\n00:02:05.100 --> 00:02:09.933\nWe repeated the editing sessions on the same\nproblems with fresh random seeds.\n\n00:02:10.067 --> 00:02:14.167\nThe third generation still scored\n8.3% higher on repair.\n\n00:02:14.400 --> 00:02:17.567\nIts own accuracy in thinking mode\nbarely moved.\n\n00:02:17.600 --> 00:02:21.100\nA standard math test would have missed\nthe improvement in editing.\n\n00:02:21.967 --> 00:02:26.500\nFor Python, we kept the edits and evaluated\nthem on the benchmark’s test set.\n\n00:02:26.633 --> 00:02:29.867\nThe pass rate rose by almost\none percentage point.\n\n00:02:29.900 --> 00:02:34.467\nOne pair of runs accounted for\n13 of the 14 extra passes.\n\n00:02:34.700 --> 00:02:36.867\nSome benefit reached new problems,\n\n00:02:36.900 --> 00:02:39.667\nbut it depended heavily\non which edit we tested.\n\n00:02:40.533 --> 00:02:45.067\nBack in math, the specialist scored highest\nwhen solving problems directly.\n\n00:02:45.200 --> 00:02:50.167\nIts best edit added 16 correct responses\nto a 9B solver.\n\n00:02:50.200 --> 00:02:53.833\nThe control editor’s best edit added 44.\n\n00:02:54.067 --> 00:02:57.567\nChoosing the best solver would have\nmissed the best editor.\n\n00:02:57.600 --> 00:03:00.267\nHere, the skill carried over\nfrom control to math.\n\n00:03:01.133 --> 00:03:05.800\nCould the fourth generation from our math\nexperiment also produce a better editor?\n\n00:03:05.933 --> 00:03:08.467\nWe gave each model the same starting weights.\n\n00:03:08.500 --> 00:03:12.667\nWe then asked the editors they produced\nto repair the same math solver.\n\n00:03:12.900 --> 00:03:15.000\nAcross 12 development sessions,\n\n00:03:15.033 --> 00:03:18.367\nthe fourth generation produced\nthe better editor on average.\n\n00:03:18.400 --> 00:03:22.367\nThe gain on grade school math outweighed\na loss on the harder problems.\n\n00:03:22.400 --> 00:03:26.133\nIn other words, getting better at fixing\na solver helped this model\n\n00:03:26.167 --> 00:03:28.633\nwrite a better update for the next editor.\n\n00:03:29.500 --> 00:03:32.000\nThis is what we mean by RSI freedom.\n\n00:03:32.133 --> 00:03:35.300\nFor a pendulum, a simulator judges the repair.\n\n00:03:35.333 --> 00:03:38.100\nFor Python, unit tests do the same job.\n\n00:03:38.333 --> 00:03:42.200\nThe task changes. The way we improve\nthe editor stays the same.\n\n00:03:43.067 --> 00:03:46.167\nAny task with an editable solver\nand a reliable test\n\n00:03:46.200 --> 00:03:49.933\ncould become a starting point\nfor recursive self-improvement.\n\n00:03:50.067 --> 00:03:53.967\nThe model practices the very skill\nit needs to improve itself.\n"};
+const captions = {"en": "WEBVTT\n\n00:00:00.833 --> 00:00:03.233\nR³. One model, three roles.\n\n00:00:04.767 --> 00:00:09.600\nA math specialist beat a model that had\nspent four generations fixing controllers.\n\n00:00:09.633 --> 00:00:13.333\nBoth solved the same 490 math problems.\n\n00:00:13.467 --> 00:00:15.700\nThen each edited a copy of the same solver.\n\n00:00:15.733 --> 00:00:17.133\nThe ranking flipped.\n\n00:00:17.367 --> 00:00:20.167\nThe specialist added 16 correct answers.\n\n00:00:20.200 --> 00:00:25.700\nThe control editor added 44,\na gain of 2.24 percentage points.\n\n00:00:26.567 --> 00:00:28.800\nA model can inherit four good updates.\n\n00:00:28.833 --> 00:00:30.667\nCan it write a better fifth one?\n\n00:00:30.800 --> 00:00:34.700\nIn recursive self-improvement, the winner\ngets to make the next change.\n\n00:00:34.933 --> 00:00:38.133\nWe call that match between what we reward\nand what comes next\n\n00:00:38.167 --> 00:00:39.833\nmeta–task alignment.\n\n00:00:40.700 --> 00:00:43.467\nR³ makes the ability to improve a model\n\n00:00:43.500 --> 00:00:46.433\nsomething we can measure\nand optimize directly.\n\n00:00:46.567 --> 00:00:49.933\nEach editor changes the weights\nof a fresh solver copy.\n\n00:00:50.167 --> 00:00:54.467\nWe score failures fixed, successes preserved,\nand the cost of the repair.\n\n00:00:55.333 --> 00:00:59.100\nThe improver edits its own weights\nto produce candidate editors.\n\n00:00:59.233 --> 00:01:02.500\nThe editor uses the same skill\nto improve the solver.\n\n00:01:02.533 --> 00:01:05.367\nThis brings the two goals\ninto closer alignment.\n\n00:01:05.600 --> 00:01:09.167\nOnly an editor that beats its parent\non average can take over.\n\n00:01:09.200 --> 00:01:13.067\nThe winner writes the next self-edit,\nclosing the recursive loop.\n\n00:01:13.933 --> 00:01:16.067\nTake one round of controller repair.\n\n00:01:16.100 --> 00:01:18.967\nThe parent examines its own failed attempts.\n\n00:01:19.100 --> 00:01:22.967\nIt writes five weight updates,\neach for a separate copy of itself.\n\n00:01:23.833 --> 00:01:26.900\nOne controller struggled to swing\na pendulum upright.\n\n00:01:27.033 --> 00:01:29.700\nThe first candidate changed 12 parameters.\n\n00:01:29.733 --> 00:01:33.967\nIt rescued 97 failed starts,\nagainst 60 for its parent.\n\n00:01:34.200 --> 00:01:37.267\nIt also kept all 100 previous successes.\n\n00:01:38.133 --> 00:01:40.000\nThat one repair tipped the balance.\n\n00:01:40.033 --> 00:01:42.233\nWithout it, the parent ranked first.\n\n00:01:42.367 --> 00:01:46.733\nWith all 120 controllers counted,\nthe candidate took the lead.\n\n00:01:46.967 --> 00:01:49.333\nIts own weights carry into generation 3.\n\n00:01:49.367 --> 00:01:51.433\nEach controller starts fresh.\n\n00:01:52.300 --> 00:01:54.800\nWe started four separate searches\nfrom the same model,\n\n00:01:54.833 --> 00:01:57.600\nspanning control, math, and Python.\n\n00:01:57.733 --> 00:02:00.533\nOnly improvements count toward\nthe next generation.\n\n00:02:00.567 --> 00:02:02.400\nWhat survives a retest?\n\n00:02:03.267 --> 00:02:07.567\nHere, all three roles started from\nthe same 27 billion weights.\n\n00:02:07.600 --> 00:02:12.433\nThe third generation gained 56.8%\non the selection runs.\n\n00:02:12.567 --> 00:02:16.267\nWith fresh random seeds, the first\ntwo generations fell behind.\n\n00:02:16.300 --> 00:02:18.967\nThe third gained 8.3%.\n\n00:02:19.200 --> 00:02:21.700\nThe editor’s own accuracy barely moved.\n\n00:02:21.733 --> 00:02:24.233\nDirect testing would have missed its progress.\n\n00:02:25.100 --> 00:02:28.600\nFor Python, we tested the saved edits\non new problems.\n\n00:02:28.733 --> 00:02:32.167\nThe pass rate rose by just under\na percentage point.\n\n00:02:32.400 --> 00:02:37.000\nA single pair of runs accounted for\n13 of the 14 extra passes.\n\n00:02:37.867 --> 00:02:41.033\nCould generation 4 write\na better first generation?\n\n00:02:41.167 --> 00:02:45.667\nWe gave the original model and its math\ndescendant identical starting weights.\n\n00:02:45.700 --> 00:02:47.333\nEach got one edit.\n\n00:02:47.567 --> 00:02:51.533\nThe descendant produced a better editor\non the original 12 sessions.\n\n00:02:51.567 --> 00:02:54.600\nWhether that advantage compounds\nis still open.\n\n00:02:55.467 --> 00:02:58.300\nThis is the idea behind RSI freedom.\n\n00:02:58.433 --> 00:03:00.467\nA simulator judges a pendulum.\n\n00:03:00.500 --> 00:03:02.600\nUnit tests judge a program.\n\n00:03:02.833 --> 00:03:04.667\nBoth can guide the same loop.\n\n00:03:05.533 --> 00:03:09.733\nAn editable solver and a reliable test\ngive us a place to start.\n\n00:03:09.867 --> 00:03:11.600\nThe task measures progress.\n\n00:03:11.633 --> 00:03:14.200\nThe model learns to write\nthe next improvement.\n"};
 const film = $('#cinema'), player = $('#player');
-let cc='en',fullscreen=false;
+let cc='en',fullscreen=false,pendingSeek=null;
 const seconds=ts=>ts.split(':').reduce((t,n)=>60*t+Number(n),0);
 const tracks={};
 const cues=Object.fromEntries(Object.entries(captions).map(([lang,raw])=>[lang,raw.trim().split('\n\n').slice(1).map(c=>{
@@ -187,13 +211,21 @@ const cues=Object.fromEntries(Object.entries(captions).map(([lang,raw])=>[lang,r
  return {start,end,text:lines.join(' ')};
 })]));
 function syncLine(){
- const cue=cues[cc]?.find(c=>player.currentTime>=c.start && player.currentTime<c.end);
+ const time=pendingSeek??player.currentTime;
+ const chapters=all('#cinema button[data-seek]');
+ const active=chapters.filter(b=>Number(b.dataset.seek)<=time+.001).pop()||chapters[0];
+ for(const b of chapters){
+   if(b===active)b.setAttribute('aria-current','true');
+   else b.removeAttribute('aria-current');
+ }
+ const cue=cues[cc]?.find(c=>time>=c.start && time<c.end);
  const txt=cue?.text||'';
  if($('#film-text').textContent!==txt)$('#film-text').textContent=txt;
 }
 function changeCC(lang){
  cc=lang;
  $('#film-text').hidden=lang==='off';
+ $('#film-text').style.display=lang==='off'?'none':'';
  for(const [l,track] of Object.entries(tracks))track.mode=fullscreen&&l===lang?'showing':'disabled';
  all('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cc===lang)));
  syncLine();
@@ -204,7 +236,6 @@ function watchFilm(e) {
   e.preventDefault();
   if (!player.hasAttribute('src')) {
     player.src=e.currentTarget.href;
-
   }
   $('#film-close').setAttribute('aria-label',tt('Close film','关闭视频'));
   film.showModal();
@@ -212,8 +243,23 @@ function watchFilm(e) {
   if (player.ended)player.currentTime=0;
   player.play().catch(()=>{ /* Native playback controls remain available. */ });
 }
-for (const evt of ['timeupdate','seeked','play','pause'])player.addEventListener(evt,syncLine);
+film.addEventListener('click',e=>{
+ const chapter=e.target.closest('button[data-seek]');
+ if (!chapter)return;
+ e.preventDefault();
+ const t=Number(chapter.dataset.seek);
+ if (!Number.isFinite(t)||t<0)return;
+ if (player.readyState===0)pendingSeek=t;
+ else player.currentTime=t;
+ syncLine();
+ player.play().catch(()=>{ /* A tap on native play can resume playback. */ });
+});
+for (const evt of ['timeupdate','seeking','seeked','play','pause','ended'])player.addEventListener(evt,syncLine);
 player.addEventListener('loadedmetadata',()=>{
+  if (pendingSeek!==null) {
+    player.currentTime=pendingSeek;
+    pendingSeek=null;
+  }
   let en=Array.from(player.textTracks).find(t=>t.kind==='subtitles'||t.kind==='captions');
   if(!en && window.VTTCue) {
     en=player.addTextTrack('subtitles','English','en');
@@ -223,7 +269,9 @@ player.addEventListener('loadedmetadata',()=>{
   changeCC(cc);
 });
 const full=state=>{fullscreen=state;changeCC(cc)};
-document.addEventListener('fullscreenchange',()=>full(document.fullscreenElement===player));
+for (const evt of ['fullscreenchange','webkitfullscreenchange']){
+ document.addEventListener(evt,()=>full((document.fullscreenElement||document.webkitFullscreenElement)===player));
+}
 player.addEventListener('webkitbeginfullscreen',()=>full(true));
 player.addEventListener('webkitendfullscreen',()=>full(false));
 player.textTracks.addEventListener('change',()=>{
@@ -265,8 +313,8 @@ function drawR3Flow(ctx,{clock=0,phase=[1,1,1,1],zh=false,small=false,web=false,
  c.save();c.translate(x,y);c.scale(scale,scale)
  for(let k=0;k<12;k++){c.beginPath();c.roundRect(k%4*8-15,(k/4|0)*8-11,6,6,1.15);c.fillStyle=[1,3,5,8,10].includes(k)?co:'#b4c6ee';c.fill()}
  c.restore()}
- const role=[f('Parent','母模型'),f('Child','子模型'),f('Solver','任务模型')],act=[f('Improves the editor','让子模型更会改权重'),f('Improves the solver','让任务模型表现更好'),f('Performs the task','执行下游任务')];
- const edits=f('Edit MLP weights','修改 MLP 权重'), feedback=f('Score the repair','根据任务表现评分'),replace=f('Best child takes over','胜出的子模型接任');
+ const role=[f('Improver','改进者'),f('Editor','编辑者'),f('Solver','解题者')],act=[f('Improves the editor','让编辑者更会改权重'),f('Improves the solver','让任务模型表现更好'),f('Performs the task','执行下游任务')];
+ const edits=f('Edit weights','编辑权重'), feedback=f('Score the repair','根据任务表现评分'),replace=f('Winner takes over','胜出的编辑者接任');
  c.save();c.lineJoin='round';c.lineCap='round';
  if(!small){
  const X=[183,640,1097],cy=148;

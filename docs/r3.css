@@ -317,3 +317,34 @@ body:has(dialog[open]){overflow:hidden}
  #results .summary{margin:30px 0 20px}
  .loopfig strong{font-size:27px}
 }
+
+/* Research release */
+#transfer {border-top:1px solid var(--line)}
+#transfer .prose b {font-weight:600;color:var(--ink)}
+#transfer .prose p+p {margin-top:1em}
+#transfer .ranklines small {font-size:clamp(12px,1.15vw,14px)}
+.paper .authors {max-width:930px; margin-top:26px; font-size:clamp(17px,1.6vw,21px); line-height:1.65}
+.authors span{display:inline-block;white-space:nowrap}
+.authors sup{font-size:.65em;color:var(--purple)}
+.paper .credit{font-size:14px; color:var(--muted); margin-top:10px}
+.paper .links{flex-wrap:wrap;row-gap:12px}
+.runlink {width:fit-content; color:var(--blue); font-size:15px; margin-top:19px; font-weight:500}
+.runlink:hover {text-decoration:underline;text-underline-offset:4px}
+#cinema {width:min(96vw,1220px,calc((96dvh - 221px) * 16 / 9))}
+.chapters {display:flex;align-items:stretch;justify-content:space-between;gap:10px;padding-inline:19px;overflow-x:auto;scrollbar-width:thin}
+.chapters button {align-items:baseline;display:flex;gap:7px;padding:11px 0;color:var(--muted);font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
+.chapters button b {font-weight:500}
+.chapters button span {font:12px var(--mono)}
+.chapters button[aria-current],.chapters button:hover {color:var(--blue);border-color:var(--blue)}
+@media(min-width:831px) and (max-width:1150px){nav{gap:16px;font-size:14px}.brand span{display:none}}
+@media(max-width:830px){
+ .chapters{display:grid;grid-template-columns:repeat(3,auto);gap:1px;padding:5px 12px}
+ .chapters button{font-size:13px;padding:6px 0}
+ .chapters button span{font-size:11px}
+ #transfer .ranklines small{font-size:12px}
+}
+@media(max-width:580px){.paper .links .arxiv{border:0;padding:0}.paper .primary{padding:12px 15px}#transfer h2{font-size:36px}#transfer .ranklines small{font-size:11.5px}}
+@media(max-width:420px){.chapters button{flex-direction:column;gap:3px}.chapters button b{font-size:12px}}
+@media(max-height:490px) and (orientation:landscape){#cinema .chapters{display:none}#cinema{width:96vw}}
+
+@media(max-width:400px){.filmbar a[download="R3-en.vtt"]{display:none}}

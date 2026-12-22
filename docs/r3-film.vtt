@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.833 --> 00:00:03.233
+R³. One model, three roles.
+
+00:00:04.767 --> 00:00:09.600
+A math specialist beat a model that had
+spent four generations fixing controllers.
+
+00:00:09.633 --> 00:00:13.333
+Both solved the same 490 math problems.
+
+00:00:13.467 --> 00:00:15.700
+Then each edited a copy of the same solver.
+
+00:00:15.733 --> 00:00:17.133
+The ranking flipped.
+
+00:00:17.367 --> 00:00:20.167
+The specialist added 16 correct answers.
+
+00:00:20.200 --> 00:00:25.700
+The control editor added 44,
+a gain of 2.24 percentage points.
+
+00:00:26.567 --> 00:00:28.800
+A model can inherit four good updates.
+
+00:00:28.833 --> 00:00:30.667
+Can it write a better fifth one?
+
+00:00:30.800 --> 00:00:34.700
+In recursive self-improvement, the winner
+gets to make the next change.
+
+00:00:34.933 --> 00:00:38.133
+We call that match between what we reward
+and what comes next
+
+00:00:38.167 --> 00:00:39.833
+meta–task alignment.
+
+00:00:40.700 --> 00:00:43.467
+R³ makes the ability to improve a model
+
+00:00:43.500 --> 00:00:46.433
+something we can measure
+and optimize directly.
+
+00:00:46.567 --> 00:00:49.933
+Each editor changes the weights
+of a fresh solver copy.
+
+00:00:50.167 --> 00:00:54.467
+We score failures fixed, successes preserved,
+and the cost of the repair.
+
+00:00:55.333 --> 00:00:59.100
+The improver edits its own weights
+to produce candidate editors.
+
+00:00:59.233 --> 00:01:02.500
+The editor uses the same skill
+to improve the solver.
+
+00:01:02.533 --> 00:01:05.367
+This brings the two goals
+into closer alignment.
+
+00:01:05.600 --> 00:01:09.167
+Only an editor that beats its parent
+on average can take over.
+
+00:01:09.200 --> 00:01:13.067
+The winner writes the next self-edit,
+closing the recursive loop.
+
+00:01:13.933 --> 00:01:16.067
+Take one round of controller repair.
+
+00:01:16.100 --> 00:01:18.967
+The parent examines its own failed attempts.
+
+00:01:19.100 --> 00:01:22.967
+It writes five weight updates,
+each for a separate copy of itself.
+
+00:01:23.833 --> 00:01:26.900
+One controller struggled to swing
+a pendulum upright.
+
+00:01:27.033 --> 00:01:29.700
+The first candidate changed 12 parameters.
+
+00:01:29.733 --> 00:01:33.967
+It rescued 97 failed starts,
+against 60 for its parent.
+
+00:01:34.200 --> 00:01:37.267
+It also kept all 100 previous successes.
+
+00:01:38.133 --> 00:01:40.000
+That one repair tipped the balance.
+
+00:01:40.033 --> 00:01:42.233
+Without it, the parent ranked first.
+
+00:01:42.367 --> 00:01:46.733
+With all 120 controllers counted,
+the candidate took the lead.
+
+00:01:46.967 --> 00:01:49.333
+Its own weights carry into generation 3.
+
+00:01:49.367 --> 00:01:51.433
+Each controller starts fresh.
+
+00:01:52.300 --> 00:01:54.800
+We started four separate searches
+from the same model,
+
+00:01:54.833 --> 00:01:57.600
+spanning control, math, and Python.
+
+00:01:57.733 --> 00:02:00.533
+Only improvements count toward
+the next generation.
+
+00:02:00.567 --> 00:02:02.400
+What survives a retest?
+
+00:02:03.267 --> 00:02:07.567
+Here, all three roles started from
+the same 27 billion weights.
+
+00:02:07.600 --> 00:02:12.433
+The third generation gained 56.8%
+on the selection runs.
+
+00:02:12.567 --> 00:02:16.267
+With fresh random seeds, the first
+two generations fell behind.
+
+00:02:16.300 --> 00:02:18.967
+The third gained 8.3%.
+
+00:02:19.200 --> 00:02:21.700
+The editor’s own accuracy barely moved.
+
+00:02:21.733 --> 00:02:24.233
+Direct testing would have missed its progress.
+
+00:02:25.100 --> 00:02:28.600
+For Python, we tested the saved edits
+on new problems.
+
+00:02:28.733 --> 00:02:32.167
+The pass rate rose by just under
+a percentage point.
+
+00:02:32.400 --> 00:02:37.000
+A single pair of runs accounted for
+13 of the 14 extra passes.
+
+00:02:37.867 --> 00:02:41.033
+Could generation 4 write
+a better first generation?
+
+00:02:41.167 --> 00:02:45.667
+We gave the original model and its math
+descendant identical starting weights.
+
+00:02:45.700 --> 00:02:47.333
+Each got one edit.
+
+00:02:47.567 --> 00:02:51.533
+The descendant produced a better editor
+on the original 12 sessions.
+
+00:02:51.567 --> 00:02:54.600
+Whether that advantage compounds
+is still open.
+
+00:02:55.467 --> 00:02:58.300
+This is the idea behind RSI freedom.
+
+00:02:58.433 --> 00:03:00.467
+A simulator judges a pendulum.
+
+00:03:00.500 --> 00:03:02.600
+Unit tests judge a program.
+
+00:03:02.833 --> 00:03:04.667
+Both can guide the same loop.
+
+00:03:05.533 --> 00:03:09.733
+An editable solver and a reliable test
+give us a place to start.
+
+00:03:09.867 --> 00:03:11.600
+The task measures progress.
+
+00:03:11.633 --> 00:03:14.200
+The model learns to write
+the next improvement.
